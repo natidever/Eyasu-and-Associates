@@ -1,6 +1,9 @@
 ---
 import Lockup from "./Lockup.astro";
 import Arrow from "./Arrow.astro";
+import { getCollection } from "astro:content";
+
+const areas = (await getCollection("practiceAreas")).sort((a, b) => a.data.order - b.data.order);
 
 const nav = [
   { href: "/about", label: "About" },
@@ -29,8 +32,28 @@ const path = Astro.url.pathname;
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul role="list" class="site-nav__list">
         {nav.map((item) => (
-          <li>
+          <li class:list={{ "has-menu": item.href === "/practice-areas" }} data-menu={item.href === "/practice-areas" ? "" : undefined}>
             <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>{item.label}</a>
+            {item.href === "/practice-areas" && (
+              <div class="menu" id="practice-menu">
+                <div class="codex menu__inner">
+                  <div class="menu__lead">
+                    <p class="menu__title">Nine practice areas under <em class="rubric">one</em> roof.</p>
+                    <a class="text-link" href="/practice-areas"><span>All practice areas</span> <Arrow size={12} /></a>
+                  </div>
+                  <ul role="list" class="menu__list">
+                    {areas.map((a, i) => (
+                      <li style={`--i: ${i}`}>
+                        <a href={`/practice-areas/${a.id}`} aria-current={path.replace(/\/$/, "") === `/practice-areas/${a.id}` ? "page" : undefined}>
+                          <span class="menu__name">{a.data.title.replaceAll("-", "\u2011")}</span>
+                          <span class="menu__summary">{a.data.summary}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -49,11 +72,48 @@ const path = Astro.url.pathname;
     // Transparent only while JS confirms the page is at the top; without JS the header stays solid.
     // A page whose hero stays pinned can hold the overlay longer by setting data-overlay-until (px).
     const sync = () =>
-      overlayHeader.classList.toggle("is-top", atTop() && !overlayHeader.classList.contains("is-open"));
+      overlayHeader.classList.toggle(
+        "is-top",
+        atTop() && !overlayHeader.classList.contains("is-open") && !overlayHeader.classList.contains("is-menu"),
+      );
     sync();
     overlayHeader.addEventListener("overlay-change", sync);
     window.addEventListener("scroll", sync, { passive: true });
   }
+  // Practice areas menu: opens on hover or keyboard focus (desktop), closes after a short grace period.
+  const host = document.querySelector<HTMLElement>("[data-menu]");
+  const siteHeader = document.querySelector<HTMLElement>(".site-header");
+  if (host && siteHeader) {
+    const wide = matchMedia("(min-width: 56.01rem)");
+    let timer = 0;
+    let hush = false;
+    const set = (open: boolean) => {
+      window.clearTimeout(timer);
+      if (open && !wide.matches) return;
+      siteHeader.classList.toggle("is-menu", open);
+      if (open) siteHeader.classList.remove("is-top");
+      siteHeader.dispatchEvent(new Event("overlay-change"));
+    };
+    const later = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => set(false), 180);
+    };
+    host.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && set(true));
+    host.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && later());
+    host.addEventListener("focusin", () => !hush && set(true));
+    host.addEventListener("focusout", (e) => {
+      if (!host.contains(e.relatedTarget as Node)) set(false);
+    });
+    host.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !siteHeader.classList.contains("is-menu")) return;
+      set(false);
+      hush = true;
+      host.querySelector("a")?.focus();
+      hush = false;
+    });
+    wide.addEventListener("change", () => set(false));
+  }
+
   const toggle = document.querySelector<HTMLButtonElement>(".site-header__toggle");
   const header = document.querySelector<HTMLElement>(".site-header");
   toggle?.addEventListener("click", () => {
@@ -133,6 +193,136 @@ const path = Astro.url.pathname;
     display: none;
   }
 
+  /* ---------- Practice areas menu ---------- */
+  .has-menu > a {
+    position: relative;
+  }
+  /* The trigger holds its rule while the menu is open */
+  .is-menu .has-menu > a {
+    color: var(--link);
+    background-size: 100% 1px;
+  }
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 1px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 0.5s var(--ease-out),
+      visibility 0s linear 0.5s;
+  }
+  /* A strip that bridges the header's lower padding, so the pointer can travel down into the menu */
+  .menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 2rem;
+  }
+  .is-menu .menu {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition: clip-path 0.55s var(--ease-out);
+  }
+  .menu__inner {
+    padding-block: var(--s-6) var(--s-7);
+    align-items: start;
+  }
+  .menu__lead {
+    grid-column: 1 / span 3;
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+  }
+  .menu__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.25rem + 0.6vw, 1.875rem);
+    font-weight: 440;
+    line-height: 1.14;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+  .site-nav .menu__lead .text-link {
+    padding: 0;
+    background: none;
+    color: var(--link);
+    font-weight: 600;
+  }
+  .menu__list {
+    grid-column: 5 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .menu__list li {
+    opacity: 0;
+    transform: translateY(-0.35rem);
+    transition:
+      opacity 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
+  }
+  .is-menu .menu__list li {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s var(--ease-out) calc(0.08s + var(--i) * 0.035s),
+      transform 0.6s var(--ease-out) calc(0.08s + var(--i) * 0.035s);
+  }
+  .site-nav .menu__list a {
+    position: relative;
+    display: grid;
+    gap: var(--s-1);
+    padding: var(--s-4) 0 var(--s-5);
+    border-top: 1px solid var(--rule);
+    background: none;
+    font-family: var(--font-text);
+    color: var(--ink);
+  }
+  /* The drawn red rule, as on the rest of the site */
+  .menu__list a::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rubric);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .menu__list a:hover::before,
+  .menu__list a:focus-visible::before,
+  .menu__list a[aria-current="page"]::before {
+    transform: none;
+  }
+  .menu__name {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+    transition: color 0.2s;
+  }
+  .menu__list a:hover .menu__name {
+    color: var(--link);
+  }
+  .menu__summary {
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink-3);
+    max-width: 34ch;
+  }
+
   /* Overlay: centred nav, no phone; transparent over the hero while at the top. */
   .site-header :global(.lockup--light) {
     display: none;
@@ -158,11 +348,11 @@ const path = Astro.url.pathname;
   .site-header--overlay.is-top :global(.lockup--light) {
     display: inline-flex;
   }
-  .site-header--overlay.is-top .site-nav__list a {
+  .site-header--overlay.is-top .site-nav__list > li > a {
     color: #fff;
   }
   /* logo red lifted for a navy ground, as in the hero */
-  .site-header--overlay.is-top .site-nav__list a[aria-current="page"] {
+  .site-header--overlay.is-top .site-nav__list > li > a[aria-current="page"] {
     background-image: linear-gradient(#ff4a3d, #ff4a3d);
   }
   .site-header--overlay.is-top .button {
@@ -211,9 +401,19 @@ const path = Astro.url.pathname;
     .site-nav__phone {
       display: none;
     }
+    .menu__lead {
+      grid-column: 1 / span 4;
+    }
+    .menu__list {
+      grid-column: 5 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 56rem) {
+    .menu {
+      display: none;
+    }
     .site-header__home {
       grid-column: 1 / span 10;
     }

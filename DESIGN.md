@@ -256,6 +256,7 @@ Quiet, solid and square, used only for Book a Consultation.
 - **Header:** sticky white bar, min 5rem tall, pale hairline beneath. Lockup left across 4 columns; nav right in navy grotesk 0.9375rem / 500, then a ruled divider, the phone number in second ink, and the small button.
 - **Hover:** text turns blue and a 1px red hairline draws in from the left beneath it (0.4s). **Active page:** the red hairline is held, text stays navy.
 - **Overlay header** (pages with an immersive hero): the nav list centres in the viewport, the phone number is dropped, and while the page sits at the top (a class the script adds, so it stays solid white without JavaScript) the bar is transparent with the reversed lockup, white nav, an outline button and a faint white hairline. Past 8px of scroll, or with the menu open, it returns to the standard white header.
+- **Practice Areas menu** (desktop only): hovering or focusing "Practice Areas" opens a white panel from under the header's hairline. It is revealed top-down by a clip (0.55s), and its nine entries fade down into place one after another, 35ms apart. On the left is "Nine practice areas under *one* roof." in the display face, with an "All practice areas" text link. On the right the practices sit in three columns (two under 70rem) as ruled entries: name in the text face, summary in micro grotesk. On hover a red hairline draws across the entry's top rule, and the current practice keeps it. A 180ms grace period lets the pointer travel into the panel; Escape closes it and returns focus. Over an overlay hero, the open menu turns the bar solid white.
 - **Mobile:** two-bar toggle that crosses to an X; the nav opens as a vertical ruled list in the display face at 1.5rem, with a full-width button below.
 
 ### Immersive Hero (variant B, chosen)
@@ -336,7 +337,7 @@ One testimonial only, the Cradle ICT excerpt verbatim:
 
 ### Facts
 - **Firm facts:** a 2×2 definition grid under a hairline, inside the firm copy column.
-- **Close:** no columns and no labels. The headline is at display size. Under it, hanging from column 4, is one sentence in the display face whose links are the actions: "Book a consultation" (blue, 2px underline, arrow) at our office, call us on the number, or write to the email. Then a quieter line about the complimentary first consultation, and a hairline with the hours and the second number. The user rejected the earlier Meet / Call / Write row as generic (21 Dec 2026).
+- **Close:** one pale rectangle (#f3f4f8, the plate ground) across the grid, with no border or shadow. The headline at h2 size and one line about the complimentary first consultation are on the left; the Book a Consultation button and "or call" the main number are on the right, aligned to the bottom. It stacks under 52rem and runs edge to edge on phones. The address, second number and hours are only in the footer. The user rejected a Meet / Call / Write row and a typeset sentence as cluttered (21 Dec 2026).
 - Both use an uppercase label, then the value at 1rem in navy. Phone numbers are blue tabular links without underline until hover.
 
 ### Footer
@@ -344,7 +345,7 @@ Inverted to a navy ground with footer ink text in the grotesk at 0.9375rem. Reve
 
 ### Practice Area Page
 One template for all nine practices (`PracticeArea.astro`, filled from each area's Markdown file). Approved by the user on 20 Dec 2026, after Technology & Data Protection was built first.
-- **Hero:** full bleed, 34 to 54rem tall, on a navy-toned photograph that shows the sector (a boardroom, construction steel, laboratory glass, coins, wind turbines, a group on a hill, an airport hall, a column). The practice name is set at display size in white, bottom left across 8 columns, with one rubric word in the lifted red. The tagline and a Light button sit in columns 9 to 12. A ruled foot strip holds "All practice areas" and the next practice. Each photo carries its own `photoFocus` so the subject survives the phone crop.
+- **Hero:** full bleed, 34 to 54rem tall, on a navy-toned photograph that shows the sector (fibre-optic strands, a boardroom, construction steel, laboratory glass, coins, wind turbines, a group on a hill, an airport hall, a column). The practice name is set at display size in white, bottom left across 8 columns, with one rubric word in the lifted red. The tagline and a Light button sit in columns 9 to 12. A ruled foot strip holds "All practice areas" and the next practice. Each photo carries its own `photoFocus` so the subject survives the phone crop.
 - **Photo treatment:** greyscale, normalised, then gradient-mapped through deep navy, codex navy and a pale blue-grey; nothing brighter than the pale stop. Photos are reframed so the subject sits above the headline.
 - **Overview:** the first paragraph in the statement size, the rest at lede size in second ink.
 - **How we can help:** sticky heading and a service index in cols 1 to 4; the services as ruled entries in cols 6 to 12. The index marks the service being read with a red hairline that slides in.

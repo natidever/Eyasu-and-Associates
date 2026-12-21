@@ -80,7 +80,7 @@ Copy is from https://eyasulaw.com/practice-areas/technology-data-protection-law,
 
 - **Drafting claim.** The page leads with the live site's statement that Eyasu Mekonen headed the Cyber Law and Policy Department at INSA and led the drafting of the Computer Crime, Electronic Signature and Telecom Fraud proclamations. Confirm the wording and that it may be stated publicly. Note that ARTICLE 19 and others have criticised the Telecom Fraud and Computer Crime laws on free-expression grounds, and some NGO or foreign clients may know this.
 - **List of governing laws (new; not on the live page).** Personal Data Protection No. 1321/2024, Electronic Transaction No. 1205/2020, Communications Service No. 1148/2019, Electronic Signature No. 1072/2018, Computer Crime No. 958/2016 and Telecom Fraud Offence No. 761/2012. An attorney should check every title, number and year, and that each law is still in force. The number 761/2012 was not confirmed by the sources checked.
-- **Hero photo.** "Geometric gray facade" by WonHo Sung (Unsplash, via Wikimedia Commons, CC0 1.0), toned to the site navy. No credit line is required. It is an abstract building study, not Addis Ababa, and must not be captioned as such. The firm's own building photos would be better.
+- **Hero photo.** "Fiber Optic (Unsplash)" by Christopher Burns (via Wikimedia Commons, CC0 1.0, https://commons.wikimedia.org/wiki/File:Fiber_Optic_(Unsplash).jpg), toned to the site navy. No credit line is required. It replaced the first facade photo on 21 Dec 2026 so that every practice shows its sector.
 
 ## About page (added 20 Dec 2026)
 

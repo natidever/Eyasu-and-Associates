@@ -5,7 +5,8 @@ summary: "Data protection, technology contracts, digital platforms and cybersecu
 matters: ["Data protection compliance", "Technology, software and ICT contracts", "E-commerce and digital platforms"]
 rubric: "Data"
 tagline: "Practical legal guidance on data protection, technology contracts, digital platforms and cybersecurity in Ethiopia."
-photo: "facade-grid-navy.jpg"
+photo: "technology-fiber-navy.jpg"
+photoFocus: "60% 40%"
 services:
   - title: "Data protection compliance"
     text: "We help organizations comply with Ethiopia's data protection law. This includes assessing what personal data you hold, preparing privacy policies and consent forms, setting internal data-handling rules, and advising on data breaches and on sending data outside Ethiopia. We have prepared full compliance guides for Ethiopian data businesses and compared Ethiopian law with the EU's GDPR for international clients."

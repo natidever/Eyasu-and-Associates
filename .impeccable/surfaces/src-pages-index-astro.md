@@ -97,3 +97,5 @@ Round 17: the Insights section became `InsightsFeature.astro`: one wide cover an
 Round 19 (21 Dec 2026): the shared close (`Close.astro`) was redesigned at the user's request. The band above it was removed, and the margin of contact facts became a ruled row of three ways to begin: Meet, Call and Write. User approval pending.
 
 Round 20: the user called the Meet / Call / Write row "typical AI slop". The close is now one typeset sentence whose links are the ways to begin. User approval pending.
+
+Round 21: the user found the sentence cluttered and asked for "some rectangle clean". The close is now one pale panel with the headline, one line, the button and the phone number. User approval pending.
