@@ -133,3 +133,19 @@ Hero photographs (all CC0 1.0, no credit line required, toned to the site navy).
 | Civil Society & Non-Profit | People Group Silhouette Sunset (Unsplash) | Sue Huan | https://commons.wikimedia.org/wiki/File:People_Group_Silhouette_Sunset_(Unsplash).jpg |
 | Immigration & Nationality | Airport hall interior (Unsplash) | kychan | https://commons.wikimedia.org/wiki/File:Airport_hall_interior_(Unsplash).jpg |
 | Dispute Resolution | Greek architecture pillar (Unsplash) | Dogancan Ozturan | https://commons.wikimedia.org/wiki/File:Greek_architecture_pillar_(Unsplash).jpg |
+
+## Contact page (added 21 Dec 2026)
+
+Copy comes from https://eyasulaw.com/contact, lightly edited. Please confirm:
+
+- **The form does not send anything yet (testing).** It shows the confirmation message, but the message goes nowhere. Before launch, choose a form service and set PUBLIC_CONTACT_ENDPOINT; until then the build prints a warning.
+- **Shorter form:** first and last name are one field, "Subject" is dropped, and "Organisation" is added. The practice area list is the site's nine areas; the live form offers a different list.
+- **Question left out:** "Who is going to deliver the service…" says the "partners" handle every matter, but Eyasu Mekonen is the only partner. Please send a corrected answer.
+- **"One of the office partners"** is written as "we" in the answer on what happens after the consultation.
+- **Office status:** the page works out whether the office is open from the posted hours. It does not know about Ethiopian public holidays.
+- **"Emergency line":** the live page's wording is reworded to "For urgent matters outside these hours, call either number." Confirm both numbers are answered out of hours.
+- **Map:** drawn from OpenStreetMap data (ODbL; the credit on the map must stay), centred on the firm's own Google Maps pin. OpenStreetMap and the live map both spell the building "Helzer Tower". Confirm the spelling, and that Edna Mall and the cathedral are the landmarks to show.
+
+## Link preview picture
+
+`public/link-preview.jpg` uses the same placeholder towers photo as the home hero (San Francisco). When the hero photo is replaced, redraw this picture too.

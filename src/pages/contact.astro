@@ -1,0 +1,788 @@
+---
+/**
+ * Contact. The form asks for the matter first, on ruled lines, and the person second.
+ *
+ * Delivery: set PUBLIC_CONTACT_ENDPOINT to a URL that accepts a JSON POST and the form sends there.
+ * TESTING: until then the form only shows the confirmation. Nothing is sent, and the build prints a warning.
+ */
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+import map from "../assets/contact/bole-medhanealem-map.svg?url";
+
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
+if (!endpoint && import.meta.env.PROD) {
+  console.warn("\n[contact] PUBLIC_CONTACT_ENDPOINT is not set: the contact form confirms but sends nothing. Do not launch like this.\n");
+}
+const areas = (await getCollection("practiceAreas")).sort((a, b) => a.data.order - b.data.order);
+const directions = "https://maps.app.goo.gl/7cb323kjS8GaQ6w66";
+
+const details = [
+  { name: "name", label: "Your name", type: "text", autocomplete: "name", required: true, error: "Enter your name." },
+  { name: "email", label: "Email", type: "email", autocomplete: "email", required: true, error: "Enter an email address we can reply to, such as name@company.com." },
+  { name: "organisation", label: "Organisation", type: "text", autocomplete: "organization", required: false },
+  { name: "phone", label: "Phone", type: "tel", autocomplete: "tel", required: false },
+];
+
+const questions = [
+  { q: "How quickly will you reply?", a: "We usually reply within one business day. If the matter is urgent, call the office so that we can direct your request immediately." },
+  { q: "What happens in the first consultation?", a: "We work to understand your legal issue, assess how urgent it is, and recommend the most effective next steps. The first consultation is complimentary." },
+  { q: "What should I include in my message?", a: "A short summary of the issue, the relevant dates, and what you or your business want to achieve. Please leave out highly confidential details at this stage." },
+  { q: "What if I am not sure which practice area I need?", a: "Leave it as “Not sure yet”. We will review your message and connect you with the appropriate attorney." },
+  { q: "Does writing to you make me a client?", a: "No. Sending this form does not create an attorney–client relationship. Representation begins only once a formal engagement agreement is signed." },
+  { q: "What happens if I decide to go ahead?", a: "We give you a complete evaluation of your case, with your best available options and how the work will be delivered. We then sign an engagement agreement with you and begin." },
+];
+---
+<Base
+  title="Contact | Eyasu Mekonen & Associates, Addis Ababa"
+  description="Book a complimentary first consultation with Eyasu Mekonen & Associates Law Office in Bole, Addis Ababa. We reply within one business day, in English or Amharic."
+>
+  <div class="open">
+    <div class="codex open__grid">
+      <section class="pane" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title" class="pane__title">Book a <em class="rubric">Consultation</em>.</h1>
+          <p class="pane__lede">
+            The first consultation is complimentary. We reply within one business day, in English or Amharic.
+          </p>
+        </div>
+        <div>
+          <ul role="list" class="lines">
+            <li><a href="tel:+251911377596">+251 911 377 596</a></li>
+            <li><a href="tel:+251999015821">+251 999 015 821</a></li>
+            <li><a href="mailto:info@eyasulaw.com">info@eyasulaw.com</a></li>
+          </ul>
+          <p class="pane__now" data-now>Addis Ababa is three hours ahead of UTC.</p>
+        </div>
+      </section>
+
+      <div class="sheet">
+        <form
+          class="form"
+          method="post"
+          action={endpoint ?? "mailto:info@eyasulaw.com"}
+          enctype={endpoint ? undefined : "text/plain"}
+          aria-label="Book a Consultation"
+          data-form
+          data-endpoint={endpoint}
+        >
+          <div class="field">
+            <label for="matter">What do you need help with?</label>
+            <p class="field__hint" id="matter-hint">The issue, any key dates, and what you want to achieve.</p>
+            <textarea class="ruled" id="matter" name="matter" rows="4" required aria-describedby="matter-hint matter-error" data-error="Tell us briefly what you need help with."></textarea>
+            <p class="field__error" id="matter-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="area">Practice area</label>
+            <div class="select">
+              <select id="area" name="area">
+                <option value="Not sure yet">Not sure yet</option>
+                {areas.map((a) => <option value={a.data.title} data-id={a.id}>{a.data.title}</option>)}
+              </select>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                <path d="M3 5.5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="form__pair">
+            {details.map((d) => (
+              <div class="field">
+                <label for={d.name}>{d.label}{!d.required && <span class="field__optional"> (optional)</span>}</label>
+                <input
+                  id={d.name}
+                  name={d.name}
+                  type={d.type}
+                  autocomplete={d.autocomplete}
+                  required={d.required}
+                  aria-describedby={d.required ? `${d.name}-error` : undefined}
+                  data-error={d.error}
+                />
+                {d.required && <p class="field__error" id={`${d.name}-error`} hidden></p>}
+              </div>
+            ))}
+          </div>
+
+          <div class="form__end">
+            <button class="button" type="submit"><span data-label>Send your message</span> <Arrow /></button>
+            <p class="form__note">
+              Please leave out confidential information. Writing to us does not create an attorney–client relationship.
+            </p>
+          </div>
+          <p class="form__failed" role="alert" data-failed></p>
+        </form>
+
+        <div class="done" data-done hidden>
+          <h2 class="done__title" tabindex="-1" data-done-title>Thank you.<br />We have your message.</h2>
+          <p class="done__text" data-done-text></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="office-title">
+    <div class="codex office">
+      <h2 id="office-title" class="office__title">Find us in <em class="rubric">Bole</em>.</h2>
+      <div class="office__where">
+        <address>
+          Helzier Tower, 10th floor, Office&nbsp;1006<br />
+          Bole Medhanealem, Addis Ababa, Ethiopia
+        </address>
+        <a class="text-link" href={directions}><span>Directions in Google Maps</span> <Arrow size={12} /></a>
+      </div>
+      <div class="office__hours">
+        <dl>
+          <div><dt>Mon–Fri</dt><dd>8:30–17:30</dd></div>
+          <div><dt>Sat</dt><dd>9:00–13:00 by appointment</dd></div>
+        </dl>
+        <p data-yours hidden></p>
+        <p>For urgent matters outside these hours, call either number.</p>
+      </div>
+    </div>
+
+    <figure class="map">
+      <div class="map__sheet">
+        <img src={map} width="1500" height="660" loading="lazy" decoding="async"
+          alt="Street map of Bole Medhanealem. Helzier Tower stands on Namibia Avenue, a short walk north-west of the roundabout, with Edna Mall and Medhane Alem Cathedral to the south-east." />
+        <div aria-hidden="true">
+          <span class="map__street" style="left: 34.6%; top: 30%; --turn: 32deg">Namibia Avenue</span>
+          <span class="map__street" style="left: 58.4%; top: 74.6%; --turn: 45deg">Cameroon Street</span>
+          <span class="map__street" data-crowded style="left: 56.6%; top: 27%; --turn: -69deg">Djibouti Street</span>
+          <span class="map__place" style="left: 50.7%; top: 69%">Edna Mall</span>
+          <span class="map__place" style="left: 74.8%; top: 90%">Medhane Alem Cathedral</span>
+          <p class="map__office"><strong>Helzier Tower</strong>10th floor, Office 1006</p>
+        </div>
+      </div>
+      <figcaption>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="questions-title">
+    <div class="codex">
+      <h2 id="questions-title" class="questions__title">Before you <em class="rubric">write</em>.</h2>
+      <div class="questions">
+        {questions.map((item, i) => (
+          <details class="question" open={i === 0}>
+            <summary>
+              <h3>{item.q}</h3>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M1 8h14" stroke="currentColor" stroke-width="1.5" />
+                <path class="question__bar" d="M8 1v14" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const find = <T extends HTMLElement>(name: string) => document.querySelector<T>(`[data-${name}]`)!;
+
+  /* ---------- The time in Addis Ababa ---------- */
+  // East Africa Time is UTC+3 all year. Reading the shifted date in UTC avoids the visitor's own zone.
+  const EAT = 180;
+  const OPEN = 8 * 60 + 30;
+  const CLOSE = 17 * 60 + 30;
+  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const clock = (minutes: number) => {
+    const m = ((minutes % 1440) + 1440) % 1440;
+    return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+  };
+
+  const officeStatus = (day: number, minute: number) => {
+    if (day >= 1 && day <= 5) {
+      if (minute < OPEN) return "The office opens at 8:30.";
+      if (minute < CLOSE) return "The office is open until 17:30.";
+      if (day < 5) return "The office opens tomorrow at 8:30.";
+    }
+    if (day === 6 && minute < 13 * 60) return "The office is open by appointment until 13:00.";
+    return day === 0 ? "The office opens tomorrow at 8:30." : "The office opens on Monday at 8:30.";
+  };
+  const tick = () => {
+    const now = new Date(Date.now() + EAT * 60_000);
+    const day = now.getUTCDay();
+    const minute = now.getUTCHours() * 60 + now.getUTCMinutes();
+    find("now").textContent = `It is ${clock(minute)} on ${DAYS[day]} in Addis Ababa. ${officeStatus(day, minute)}`;
+  };
+  tick();
+  setInterval(tick, 15_000);
+
+  // The weekday hours in the visitor's own time, when it differs. West of about UTC-6 the day starts the evening before.
+  const shift = -new Date().getTimezoneOffset() - EAT;
+  if (shift !== 0) {
+    const days = OPEN + shift < 0 ? "Sunday to Thursday" : "Monday to Friday";
+    find("yours").textContent = `In your time that is ${clock(OPEN + shift)}–${clock(CLOSE + shift)}, ${days}.`;
+    find("yours").hidden = false;
+  }
+
+  /* ---------- The form ---------- */
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+  const form = find<HTMLFormElement>("form");
+  const done = find("done");
+  const failed = find("failed");
+  const submit = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+  const required = [...form.querySelectorAll<Field>("[data-error]")];
+  form.noValidate = true;
+
+  // A visitor who came from a practice page already told us the area.
+  const from = document.referrer && new URL(document.referrer);
+  if (from && from.origin === location.origin) {
+    const id = from.pathname.match(/^\/practice-areas\/([^/]+)/)?.[1];
+    const option = id && form.querySelector<HTMLOptionElement>(`option[data-id="${CSS.escape(id)}"]`);
+    if (option) option.selected = true;
+  }
+
+  const check = (field: Field) => {
+    const ok = field.value.trim() !== "" && field.validity.valid;
+    const error = document.getElementById(`${field.id}-error`)!;
+    error.textContent = ok ? "" : field.dataset.error!;
+    error.hidden = ok;
+    if (ok) field.removeAttribute("aria-invalid");
+    else field.setAttribute("aria-invalid", "true");
+    return ok;
+  };
+  for (const field of required) {
+    field.addEventListener("input", () => field.hasAttribute("aria-invalid") && check(field));
+  }
+
+  const finish = (email: string) => {
+    find("done-text").textContent = `We will reply to ${email} within one business day. If the matter is urgent, call +251\u00a0911\u00a0377\u00a0596.`;
+    form.reset();
+    form.hidden = true;
+    done.hidden = false;
+    find("done-title").focus();
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const wrong = required.filter((field) => !check(field));
+    if (wrong.length) return wrong[0].focus();
+
+    const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
+    const endpoint = form.dataset.endpoint;
+    // Testing: with nowhere to send, confirm without sending.
+    if (!endpoint) return finish(data.email);
+
+    const label = find("label");
+    submit.disabled = true;
+    label.textContent = "Sending";
+    failed.textContent = "";
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...data, subject: `Consultation: ${data.area}, ${data.name}` }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      finish(data.email);
+    } catch {
+      failed.textContent = "Your message was not sent. Please try again, or email it to info@eyasulaw.com.";
+    } finally {
+      submit.disabled = false;
+      label.textContent = "Send your message";
+    }
+  });
+</script>
+
+<style>
+  /* ---------- Opening: navy pane, ruled sheet ---------- */
+  .open {
+    overflow-x: clip;
+  }
+  .open__grid {
+    min-height: min(calc(100svh - 5rem), 58rem);
+  }
+  .pane {
+    position: relative;
+    isolation: isolate;
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-8);
+    padding: clamp(3rem, 1.5rem + 3.5vw, 5rem) var(--gutter) var(--s-7) 0;
+    color: #fff;
+  }
+  .pane::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 -100vw;
+    z-index: -1;
+    background: var(--ink);
+  }
+  .pane :focus-visible {
+    outline-color: #fff;
+  }
+  .pane__title {
+    font-size: clamp(2.75rem, 4.7vw, 4.375rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+  .pane__title .rubric {
+    color: #ff4a3d;
+  }
+  .pane__lede {
+    margin-top: var(--s-5);
+    max-width: 34ch;
+    font-size: var(--fs-lede);
+    line-height: 1.55;
+    color: #cfd3e6;
+  }
+  .lines li {
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .lines li:last-child {
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .lines a {
+    position: relative;
+    display: block;
+    padding-block: var(--s-4);
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: #fff;
+    text-decoration: none;
+  }
+  .lines a::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: #ff4a3d;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .lines a:hover::before,
+  .lines a:focus-visible::before {
+    transform: none;
+  }
+  .pane__now {
+    margin-top: var(--s-5);
+    min-height: 3.2em;
+    max-width: 38ch;
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    line-height: 1.6;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--footer-text);
+  }
+
+  .sheet {
+    grid-column: 7 / -1;
+    display: grid;
+    align-content: start;
+    padding-block: clamp(3rem, 1.5rem + 3.5vw, 5rem) var(--s-7);
+  }
+  .form {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .form[hidden],
+  .done[hidden] {
+    display: none;
+  }
+  .form__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6) var(--gutter);
+  }
+  .field label {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .field__optional {
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  .field__hint {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+
+  /* Fields are ruled lines, not boxes. The line thickens to blue while it is written on. */
+  .field input,
+  .field select,
+  .field textarea {
+    display: block;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--ink);
+    font: 400 1.1875rem/1.5 var(--font-text);
+    font-variant-numeric: lining-nums;
+  }
+  .field input,
+  .field select {
+    height: 2.75rem;
+    padding: 0;
+    border-bottom: 1px solid var(--ink-3);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:hover,
+  .field select:hover {
+    border-color: var(--ink);
+  }
+  .field input:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--link);
+    box-shadow: 0 1px 0 var(--link);
+  }
+  .field input:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: inset 0 0 0 3rem var(--paper);
+  }
+  .field input:-webkit-autofill:focus {
+    box-shadow: inset 0 0 0 3rem var(--paper), 0 1px 0 var(--link);
+  }
+  .select {
+    position: relative;
+  }
+  .select select {
+    appearance: none;
+    padding-right: var(--s-6);
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .select option {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+  .select svg {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--link);
+    pointer-events: none;
+  }
+
+  /* The matter is written on the codex's ruling, one line of text to each rule. */
+  .field .ruled {
+    --line: 2.75rem;
+    min-height: calc(4 * var(--line));
+    max-height: calc(12 * var(--line));
+    padding: 0;
+    line-height: var(--line);
+    resize: none;
+    field-sizing: content;
+    background: linear-gradient(to top, var(--rule-ink, #a9aec4) 1px, transparent 1px) left top / 100% var(--line) repeat-y local;
+    animation: rule 1.6s var(--ease-out);
+  }
+  .field .ruled:focus {
+    --rule-ink: var(--link);
+    outline: none;
+  }
+  @keyframes rule {
+    from {
+      background-size: 0% var(--line);
+    }
+  }
+
+  .field [aria-invalid] {
+    border-color: var(--rubric);
+    --rule-ink: var(--rubric);
+  }
+  .field__error,
+  .form__failed {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--rubric);
+  }
+  .field__error {
+    margin-top: var(--s-2);
+  }
+  .form__failed:empty {
+    display: none;
+  }
+
+  .form__end {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-4) var(--s-6);
+    margin-top: var(--s-2);
+  }
+  .button {
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .button:disabled {
+    background: var(--ink-3);
+    border-color: var(--ink-3);
+    cursor: progress;
+  }
+  .form__note {
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+
+  .done__title {
+    font-size: var(--fs-h2);
+    line-height: 1.08;
+  }
+  .done__title:focus {
+    outline: none;
+  }
+  .done__text {
+    margin-top: var(--s-5);
+    max-width: 46ch;
+    font-size: var(--fs-lede);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  /* ---------- The office ---------- */
+  .office {
+    align-items: start;
+    row-gap: var(--s-6);
+    margin-bottom: var(--s-7);
+  }
+  .office__title,
+  .questions__title {
+    font-size: var(--fs-h2);
+    line-height: 1.08;
+  }
+  .office__title {
+    grid-column: 1 / span 4;
+  }
+  .office__where {
+    grid-column: 5 / span 4;
+    display: grid;
+    justify-items: start;
+    gap: var(--s-4);
+    padding-top: 0.5rem;
+  }
+  .office address {
+    font-style: normal;
+    line-height: 1.55;
+  }
+  .office__hours {
+    grid-column: 9 / -1;
+    display: grid;
+    gap: var(--s-4);
+    padding: 0.5rem 0 0 var(--gutter);
+    border-left: 1px solid var(--rule);
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    line-height: 1.6;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--ink-2);
+  }
+  .office__hours dl {
+    display: grid;
+    gap: var(--s-1);
+  }
+  .office__hours dl div {
+    display: grid;
+    grid-template-columns: 4.25rem 1fr;
+  }
+  .office__hours dt {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .map {
+    position: relative;
+    max-height: 52rem;
+    overflow: hidden;
+    background: #eceef5;
+  }
+  /* The sheet never shrinks below a readable scale; narrow windows crop it around the tower. */
+  .map__sheet {
+    --w: max(100vw, 62rem);
+    position: relative;
+    width: var(--w);
+    margin-left: clamp(100vw - var(--w), 50vw - 0.44 * var(--w), 0px);
+  }
+  .map__sheet img {
+    width: 100%;
+  }
+  .map__sheet span {
+    position: absolute;
+    translate: -50% -50%;
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .map__street {
+    rotate: var(--turn);
+    color: var(--ink-3);
+  }
+  .map__place {
+    padding: 0.15rem 0.4rem;
+    background: rgb(236 238 245 / 0.86);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  /* A navy slip pinned to the tower by a hairline. */
+  .map__office {
+    position: absolute;
+    left: 43.9%;
+    bottom: calc(100% - 35.6% + 3.5rem);
+    padding: var(--s-3) var(--s-4);
+    background: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    line-height: 1.5;
+    white-space: nowrap;
+    color: var(--footer-text);
+  }
+  .map__office strong {
+    display: block;
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: #fff;
+  }
+  .map__office::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 1px;
+    height: 3.5rem;
+    background: var(--ink);
+  }
+  .map figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.25rem 0.6rem;
+    background: rgb(255 255 255 / 0.9);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+
+  /* ---------- Questions ---------- */
+  .questions__title {
+    grid-column: 1 / span 4;
+  }
+  .questions {
+    grid-column: 6 / -1;
+  }
+  .question {
+    border-top: 1px solid var(--rule);
+  }
+  .question:first-child {
+    border-top-color: var(--rule-strong);
+  }
+  .question:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .question summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-6);
+    padding-block: var(--s-5);
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s;
+  }
+  .question summary::-webkit-details-marker {
+    display: none;
+  }
+  .question summary:hover {
+    color: var(--link);
+  }
+  .question svg {
+    flex: none;
+    color: var(--link);
+  }
+  .question__bar {
+    transform-origin: center;
+    transform-box: view-box;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .question[open] .question__bar {
+    transform: scaleY(0);
+  }
+  .question p {
+    max-width: 58ch;
+    padding-bottom: var(--s-6);
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 80rem) {
+    .map__street[data-crowded] {
+      display: none;
+    }
+  }
+  @media (max-width: 62rem) {
+    .open__grid {
+      min-height: 0;
+    }
+    .pane,
+    .sheet,
+    .office__title,
+    .questions__title,
+    .questions {
+      grid-column: 1 / -1;
+    }
+    .pane {
+      gap: var(--s-6);
+      padding: var(--s-7) 0 var(--s-6);
+    }
+    .pane::before {
+      right: -100vw;
+    }
+    .pane__now {
+      margin-top: var(--s-4);
+      min-height: 0;
+    }
+    .office__where {
+      grid-column: 1 / span 6;
+    }
+    .office__hours {
+      grid-column: 7 / -1;
+    }
+    .questions__title {
+      margin-bottom: var(--s-6);
+    }
+  }
+  @media (max-width: 44rem) {
+    .office__where,
+    .office__hours {
+      grid-column: 1 / -1;
+      padding-top: 0;
+    }
+    .office__hours {
+      padding: var(--s-5) 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .map__street {
+      display: none;
+    }
+  }
+  @media (max-width: 34rem) {
+    .form__pair,
+    .form__end {
+      grid-template-columns: 1fr;
+    }
+    .form__end .button {
+      justify-content: center;
+    }
+    .lines a {
+      padding-block: var(--s-3);
+    }
+  }
+</style>

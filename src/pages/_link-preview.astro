@@ -1,0 +1,64 @@
+---
+/**
+ * Source of public/link-preview.jpg, the picture shown when a link to the site is pasted.
+ * The underscore keeps this page out of the site. To redraw the picture (for example when the
+ * hero photo changes): rename to link-preview.astro, capture /link-preview at 1200 x 630,
+ * save it as public/link-preview.jpg, then put the underscore back.
+ */
+import "../styles/global.css";
+import Lockup from "../components/Lockup.astro";
+import towers from "../assets/gallery/towers-navy.jpg";
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Link preview</title></head>
+  <body>
+    <div class="card">
+      <img src={towers.src} alt="" />
+      <Lockup id="preview" variant="reverse" class="card__lockup" />
+      <p class="card__motto">Solution‑Based Approach.<br /><em>Proven</em> Result</p>
+    </div>
+  </body>
+</html>
+
+<style>
+  .card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    width: 1200px;
+    height: 630px;
+    padding-top: 56px;
+    background: #0b1238;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+  }
+  .card img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 1200px;
+    max-width: none;
+    height: 800px;
+  }
+  .card :global(.card__lockup) {
+    zoom: 1.9;
+  }
+  .card__motto {
+    max-width: none;
+    margin-top: 50px;
+    font-family: var(--font-display);
+    font-size: 86px;
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+    white-space: nowrap;
+  }
+  .card__motto em {
+    font-style: normal;
+    color: #ff4a3d;
+  }
+</style>

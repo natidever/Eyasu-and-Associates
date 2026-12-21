@@ -371,3 +371,6 @@ One template for all nine practices (`PracticeArea.astro`, filled from each area
 - **Don't** set ledes, testimonials or body copy in Noto Serif Display.
 - **Don't** place an uppercase label above a headline as an eyebrow or kicker.
 - **Don't** use skyline or stock photography, or animated stat counters. The one exception is the navy-toned sector photos heading the practice pages, until the firm supplies its own.
+
+### Link Preview
+`public/link-preview.jpg` (1200 x 630) is the picture shown when any page's link is pasted. It is the home hero recomposed for a small size: the reversed lockup, the motto at 86px and the towers photo, with no menu, buttons or address. It is drawn from `src/pages/_link-preview.astro`; redraw it whenever the hero photo or motto changes. The tags are in `Base.astro`, and each page uses its own title and description.
