@@ -99,3 +99,5 @@ Round 19 (21 Dec 2026): the shared close (`Close.astro`) was redesigned at the u
 Round 20: the user called the Meet / Call / Write row "typical AI slop". The close is now one typeset sentence whose links are the ways to begin. User approval pending.
 
 Round 21: the user found the sentence cluttered and asked for "some rectangle clean". The close is now one pale panel with the headline, one line, the button and the phone number. User approval pending.
+
+Round 22 (21 Dec 2026): the comparison routes /hero-a and /hero-b, their unused hero code and the band were removed. The towers hero is the only one. The practice section is now #practice-areas.

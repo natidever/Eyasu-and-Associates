@@ -1,0 +1,104 @@
+---
+/** Page not found. Netlify serves this for any address that does not exist. */
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+import towers from "../assets/gallery/towers-navy.jpg";
+---
+<Base
+  overlayHeader
+  title="Page not found | Eyasu Mekonen & Associates"
+  description="This page does not exist or has moved."
+>
+  <section class="lost" aria-labelledby="lost-title">
+    <Image class="lost__photo" src={towers} alt="" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading="eager" />
+    <div class="lost__inner">
+      <h1 id="lost-title" class="lost__title">This page could<br />not be <em class="rubric">found</em>.</h1>
+      <p class="lost__lede">It may have moved, or the address may be mistyped.</p>
+      <div class="lost__act">
+        <a class="button button--light" href="/">Go to the home page <Arrow /></a>
+        <a class="button button--outline" href="/contact">Contact us <Arrow /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* The home hero's room, so a wrong turn still lands inside the firm. */
+  .lost {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: max(36rem, 100svh);
+    padding: calc(5rem + var(--s-7)) var(--pad) calc(var(--s-8) + 2rem);
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+  }
+  .lost__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 122%;
+    object-fit: cover;
+    object-position: 50% 0%;
+  }
+  .lost::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgb(11 18 56 / 0.55) 0%, rgb(11 18 56 / 0) 22%),
+      radial-gradient(ellipse 60% 46% at 50% 50%, rgb(11 18 56 / 0.66) 0%, rgb(11 18 56 / 0) 100%),
+      linear-gradient(0deg, var(--ink) 0%, rgb(11 18 56 / 0) 34%);
+  }
+  .lost__title {
+    font-size: clamp(2.5rem, 1.1rem + 3.6vw, 4.5rem);
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    color: #fff;
+  }
+  .lost .rubric {
+    color: #ff4a3d;
+  }
+  .lost__lede {
+    margin-top: var(--s-5);
+    font-size: var(--fs-lede);
+    line-height: 1.6;
+    color: #cfd3e6;
+    text-wrap: balance;
+  }
+  .lost__act {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-3);
+    margin-top: var(--s-7);
+  }
+  .lost :focus-visible {
+    outline-color: #fff;
+  }
+  /* The photo runs straight into the navy footer. */
+  :global(main:has(.lost) + .site-footer) {
+    margin-top: 0;
+  }
+  @media (max-width: 40rem) {
+    .lost__photo {
+      object-position: 44% 0%;
+    }
+    .lost__act {
+      flex-direction: column;
+      align-items: stretch;
+      width: min(100%, 20rem);
+      margin-inline: auto;
+    }
+    .lost__act .button {
+      justify-content: center;
+    }
+  }
+</style>

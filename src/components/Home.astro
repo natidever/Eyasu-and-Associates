@@ -3,12 +3,6 @@ import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 
-interface Props {
-  /** Which first viewport to show: the text-only codex, the principal's portrait, or the towers photograph. */
-  hero?: "codex" | "portrait" | "skyline";
-}
-const { hero = "codex" } = Astro.props;
-import Band from "./Band.astro";
 import Close from "./Close.astro";
 import FirmPartner from "./FirmPartner.astro";
 import InsightsFeature from "./InsightsFeature.astro";
@@ -16,7 +10,6 @@ import Testimonials from "./Testimonials.astro";
 import Arrow from "./Arrow.astro";
 import towers from "../assets/gallery/towers-navy.jpg";
 
-import eyasu from "../assets/team/eyasu-mekonen.jpg";
 import accuTech from "../assets/clients/accu-tech.png";
 import cure from "../assets/clients/cure-international.png";
 import ethioTelecom from "../assets/clients/ethio-tele.png";
@@ -26,19 +19,7 @@ import retina from "../assets/clients/retina.png";
 import stPauls from "../assets/clients/st-pauls.png";
 import tuluMoye from "../assets/clients/tulu-moye.png";
 
-const insights = (await getCollection("insights")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-// The codex hero (route /) lists the three newest instruments in its margin.
-const latestLaw = insights.filter((i) => i.data.instrument).slice(0, 3);
-
 const areas = (await getCollection("practiceAreas")).sort((a, b) => a.data.order - b.data.order);
-
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const day = (d: Date) => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
-const full = (d: Date) => `${day(d)} ${d.getUTCFullYear()}`;
-const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 // h: optical height allowance in rem, so marks read at an equal size.
 const clients = [
@@ -54,117 +35,38 @@ const clients = [
 
 ---
 <Base
-  overlayHeader={hero === "skyline"}
+  overlayHeader
   title="Eyasu Mekonen & Associates Law Office | Addis Ababa, Ethiopia"
   description="A full-service law office in Addis Ababa advising Ethiopian businesses and international investors across nine practice areas, current on Ethiopia's newest law."
 >
-  <!-- First viewport: one of three heroes -->
-  {hero === "codex" && (
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="codex hero__grid">
-      <div class="col-text hero__text">
-        <h1 id="hero-title" class="hero__title">
-          <span class="ruled"><span class="ruled__text">Solution‑based counsel on Ethiopia’s <em class="rubric">newest</em> law.</span></span>
-        </h1>
-        <p class="hero__lede">
-          Eyasu Mekonen &amp; Associates is a full-service law office in Addis Ababa. Since 2016 we have
-          advised Ethiopian businesses and international investors across nine practice areas, in English and Amharic.
-        </p>
-        <div class="hero__act">
-          <a class="button" href="/contact">Book a Consultation <Arrow /></a>
-          <p class="hero__call">
-            The first consultation is complimentary.<br />
-            Or call <a href="tel:+251911377596">+251 911 377 596</a>
-          </p>
-        </div>
+  <!-- First viewport -->
+  <section class="heroB" aria-labelledby="hero-title">
+    <figure class="heroB__media">
+      <Image
+        src={towers}
+        alt=""
+        widths={[960, 1440, 1920, 2560, 3200]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+    <div class="heroB__inner">
+      <h1 id="hero-title" class="heroB__title">
+        <span class="heroB__line">Solution‑Based Approach.</span>
+        <span class="heroB__line"><em class="rubric">Proven</em> Result</span>
+      </h1>
+      <p class="heroB__lede">
+        A full-service law office in Addis Ababa, advising Ethiopian businesses and international
+        investors since 2016.
+      </p>
+      <div class="heroB__act">
+        <a class="button button--light" href="/contact">Book a Consultation <Arrow /></a>
+        <a class="button button--outline" href="#practice-areas">Practice Areas <Arrow /></a>
       </div>
-
-      <aside class="col-margin hero__margin" aria-labelledby="latest-title">
-        <h2 id="latest-title" class="label">Latest analysis</h2>
-        <ol role="list" class="gloss">
-          {latestLaw.map((item, i) => (
-            <li class:list={["gloss__item", { "gloss__item--lead": i === 0 }]}>
-              <h3 class="gloss__title">
-                <a href={`/insights/${item.id}`}>{item.data.title}</a>
-              </h3>
-              <p class="meta">
-                <span class="instrument">{item.data.instrument}</span><br />
-                {item.data.author} · <time datetime={iso(item.data.date)}>{full(item.data.date)}</time>
-              </p>
-            </li>
-          ))}
-        </ol>
-        <a class="text-link" href="/insights"><span>All Insights</span> <Arrow size={12} /></a>
-      </aside>
     </div>
-    <div class="codex hero__band"><Band id="band-hero" class="col-full" /></div>
+    <a class="heroB__cue" href="#clients"><span class="visually-hidden">Scroll to the next section</span></a>
   </section>
-  )}
-
-  {hero === "portrait" && (
-    <section class="heroA" aria-labelledby="hero-title">
-      <div class="heroA__text">
-        <h1 id="hero-title" class="heroA__title">
-          <span class="ruled"><span class="ruled__text">Solution‑based counsel on Ethiopia’s <em class="rubric">newest</em> law.</span></span>
-        </h1>
-        <p class="hero__lede">
-          Eyasu Mekonen &amp; Associates is a full-service law office in Addis Ababa. Since 2016 we have
-          advised Ethiopian businesses and international investors across nine practice areas, in English and Amharic.
-        </p>
-        <div class="hero__act">
-          <a class="button" href="/contact">Book a Consultation <Arrow /></a>
-          <p class="hero__call">
-            The first consultation is complimentary.<br />
-            Or call <a href="tel:+251911377596">+251 911 377 596</a>
-          </p>
-        </div>
-      </div>
-      <figure class="heroA__figure">
-        <Image
-          src={eyasu}
-          alt="Eyasu Mekonen, Principal Attorney, seated in a navy pinstripe suit"
-          widths={[480, 720, 1011]}
-          sizes="(max-width: 62rem) 100vw, 50vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <figcaption>
-          <span class="heroA__name">Eyasu Mekonen</span>
-          <span class="meta">Principal Attorney</span>
-        </figcaption>
-      </figure>
-    </section>
-  )}
-
-  {hero === "skyline" && (
-    <section class="heroB" aria-labelledby="hero-title">
-      <figure class="heroB__media">
-        <Image
-          src={towers}
-          alt=""
-          widths={[960, 1440, 1920, 2560, 3200]}
-          sizes="100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </figure>
-      <div class="heroB__inner">
-        <h1 id="hero-title" class="heroB__title">
-          <span class="heroB__line">Solution‑Based Approach.</span>
-          <span class="heroB__line"><em class="rubric">Proven</em> Result</span>
-        </h1>
-        <p class="heroB__lede">
-          A full-service law office in Addis Ababa, advising Ethiopian businesses and international
-          investors since 2016.
-        </p>
-        <div class="heroB__act">
-          <a class="button button--light" href="/contact">Book a Consultation <Arrow /></a>
-          <a class="button button--outline" href="/practice-areas">Practice Areas <Arrow /></a>
-        </div>
-      </div>
-      <a class="heroB__cue" href="#clients"><span class="visually-hidden">Scroll to the next section</span></a>
-    </section>
-  )}
 
   <!-- Clients: one slow, quiet line of marks -->
   <section class="clients" id="clients" aria-labelledby="clients-label">
@@ -189,11 +91,10 @@ const clients = [
   </section>
 
   <!-- Practice areas: a horizontal rail of practice "pages", each with its own clear space. -->
-  <section class="section practice" aria-labelledby="practice-title">
+  <section class="section practice" id="practice-areas" aria-labelledby="practice-title">
     <div class="codex practice__head">
       <h2 id="practice-title" class="practice__title">Nine practice areas under <em class="rubric">one</em> roof.</h2>
       <div class="practice__tools">
-        <a class="text-link" href="/practice-areas"><span>All practice areas</span> <Arrow size={12} /></a>
         <div class="rail-nav" data-rail-nav hidden>
           <button class="rail-nav__btn" type="button" data-dir="-1" aria-label="Previous practice areas">
             <Arrow size={16} class="rail-nav__back" />
@@ -273,233 +174,12 @@ const clients = [
 </script>
 
 <style>
-  /* ---------- Hero ---------- */
-  .hero {
-    padding-top: clamp(3rem, 1.5rem + 5vw, 6.5rem);
-  }
-  .hero__grid {
-    align-items: start;
-  }
-  .hero__title {
-    font-size: var(--fs-display);
-    line-height: 1.08;
-    font-weight: 430;
-    letter-spacing: -0.025em;
-  }
-  .ruled {
-    --lh: 1.08em;
-    position: relative;
-    display: block;
-  }
-  /* The manuscript ruling: one hairline per line of text, drawn in once. */
-  .ruled::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent calc(var(--lh) - 0.09em - 1px),
-      var(--rule) calc(var(--lh) - 0.09em - 1px),
-      var(--rule) calc(var(--lh) - 0.09em)
-    );
-    background-size: 100% var(--lh);
-    animation: rule-in 1.6s var(--ease-out) both;
-  }
-  .ruled__text {
-    display: block;
-    max-width: 15.5ch;
-    animation: settle 1.1s var(--ease-out);
-  }
-  @keyframes settle {
-    from {
-      transform: translateY(-0.06em);
-    }
-    to {
-      transform: none;
-    }
-  }
-  .hero__title .rubric {
-    font-weight: 500;
-  }
-  @keyframes rule-in {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-  .hero__lede {
-    margin-top: var(--s-6);
-    max-width: 46ch;
-    font-size: var(--fs-lede);
-    line-height: 1.55;
-    color: var(--ink-2);
-  }
-  .hero__act {
-    margin-top: var(--s-6);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-4) var(--s-6);
-  }
-  .hero__call {
-    font-family: var(--font-sans);
-    font-size: var(--fs-micro);
-    line-height: 1.5;
-    color: var(--ink-3);
-  }
-  .hero__call a {
-    font-variant-numeric: tabular-nums;
-  }
-  .hero__margin {
-    padding-top: var(--s-2);
-    display: grid;
-    gap: var(--s-5);
-  }
-  .gloss {
-    display: grid;
-    gap: var(--s-5);
-  }
-  .gloss__item {
-    display: grid;
-    gap: var(--s-2);
-    padding-top: var(--s-5);
-    border-top: 1px solid var(--rule);
-  }
-  /* Signature: a hovered gloss draws its ruling back across the gutter,
-     ending exactly where the text column's ruling ends. */
-  .gloss__title {
-    position: relative;
-  }
-  .gloss__title::before {
-    content: "";
-    position: absolute;
-    top: 1.02em;
-    right: calc(100% + var(--gutter) + 1px);
-    width: calc(var(--col) + 2 * var(--gutter));
-    height: 1px;
-    background: var(--rubric);
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform 0.6s var(--ease-out);
-    pointer-events: none;
-  }
-  .gloss__item .instrument {
-    transition: color 0.25s var(--ease-out);
-  }
-  .gloss__item:hover .gloss__title::before,
-  .gloss__item:focus-within .gloss__title::before {
-    transform: scaleX(1);
-  }
-  .gloss__item:hover .instrument,
-  .gloss__item:focus-within .instrument {
-    color: var(--rubric);
-  }
-  .gloss__title {
-    font-size: 1.0625rem;
-    line-height: 1.35;
-    font-weight: 500;
-  }
-  .gloss__item--lead .gloss__title {
-    font-size: 1.3125rem;
-    line-height: 1.28;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .gloss__title a {
-    color: var(--ink);
-    text-decoration: none;
-    background: linear-gradient(var(--link), var(--link)) no-repeat left 100% / 0 1px;
-    transition: background-size 0.45s var(--ease-out), color 0.2s;
-  }
-  .gloss__title a:hover {
-    color: var(--link);
-    background-size: 100% 1px;
-  }
-  .hero__band {
-    margin-top: clamp(3.5rem, 2rem + 5vw, 6.5rem);
-  }
-
-  @media (max-width: 62rem) {
-    .gloss__title::before {
-      display: none;
-    }
-  }
-
-  /* ---------- Hero A: the principal's portrait ---------- */
-  .heroA {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: min(calc(100svh - 5rem), 52rem);
-  }
-  .heroA__text {
-    align-self: center;
-    padding: var(--s-8) clamp(2rem, 5vw, 5rem) var(--s-8)
-      calc(max(0px, (100vw - var(--max)) / 2) + var(--pad));
-  }
-  .heroA__title,
-  .heroB__title {
-    font-size: clamp(2.5rem, 1rem + 3.5vw, 4.5rem);
-    line-height: 1.08;
-    font-weight: 430;
-    letter-spacing: -0.025em;
-  }
-  .heroA .ruled__text,
-  .heroB .ruled__text {
-    max-width: 14ch;
-  }
-  .heroA__figure {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-  }
-  .heroA__figure img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 22%;
-    animation: unveil 1.4s var(--ease-out);
-  }
   @keyframes unveil {
     from {
       transform: scale(1.04);
     }
     to {
       transform: none;
-    }
-  }
-  .heroA__figure figcaption {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    display: grid;
-    gap: 2px;
-    padding: var(--s-4) var(--s-5) var(--s-4) var(--s-5);
-    background: var(--paper);
-    border-top: 1px solid var(--rubric);
-  }
-  .heroA__name {
-    font-family: var(--font-text);
-    font-weight: 500;
-    font-size: 1rem;
-  }
-
-  @media (max-width: 62rem) {
-    .heroA {
-      grid-template-columns: 1fr;
-      min-height: 0;
-    }
-    .heroA__text {
-      padding: var(--s-8) var(--pad) var(--s-7);
-    }
-    .heroA__figure {
-      aspect-ratio: 4 / 5;
-      max-height: 80svh;
     }
   }
 
@@ -553,6 +233,14 @@ const clients = [
     font-weight: 400;
     letter-spacing: -0.022em;
     animation: settle 1.1s var(--ease-out);
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(-0.06em);
+    }
+    to {
+      transform: none;
+    }
   }
   .heroB__line {
     display: block;

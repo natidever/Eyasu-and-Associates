@@ -7,7 +7,8 @@ const areas = (await getCollection("practiceAreas")).sort((a, b) => a.data.order
 
 const nav = [
   { href: "/about", label: "About" },
-  { href: "/practice-areas", label: "Practice Areas" },
+  // There is no list page: the nine areas are listed in the menu and on the home page.
+  { href: "/#practice-areas", label: "Practice Areas", section: "/practice-areas", menu: true },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
 ];
@@ -32,14 +33,13 @@ const path = Astro.url.pathname;
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul role="list" class="site-nav__list">
         {nav.map((item) => (
-          <li class:list={{ "has-menu": item.href === "/practice-areas" }} data-menu={item.href === "/practice-areas" ? "" : undefined}>
-            <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>{item.label}</a>
-            {item.href === "/practice-areas" && (
+          <li class:list={{ "has-menu": item.menu }} data-menu={item.menu ? "" : undefined}>
+            <a href={item.href} aria-current={path.startsWith(item.section ?? item.href) ? "page" : undefined}>{item.label}</a>
+            {item.menu && (
               <div class="menu" id="practice-menu">
                 <div class="codex menu__inner">
                   <div class="menu__lead">
                     <p class="menu__title">Nine practice areas under <em class="rubric">one</em> roof.</p>
-                    <a class="text-link" href="/practice-areas"><span>All practice areas</span> <Arrow size={12} /></a>
                   </div>
                   <ul role="list" class="menu__list">
                     {areas.map((a, i) => (
@@ -122,6 +122,11 @@ const path = Astro.url.pathname;
     header?.classList.toggle("is-open", !open);
     if (!open) header?.classList.remove("is-top");
     else if (overlayHeader && atTop()) header?.classList.add("is-top");
+  });
+  // On the home page "Practice Areas" stays on the page, so the open menus must get out of the way.
+  document.querySelector(".has-menu > a")?.addEventListener("click", () => {
+    if (header?.classList.contains("is-open")) toggle?.click();
+    header?.classList.remove("is-menu");
   });
 </script>
 
@@ -249,12 +254,6 @@ const path = Astro.url.pathname;
     color: var(--ink);
     max-width: 14ch;
     text-wrap: balance;
-  }
-  .site-nav .menu__lead .text-link {
-    padding: 0;
-    background: none;
-    color: var(--link);
-    font-weight: 600;
   }
   .menu__list {
     grid-column: 5 / -1;
