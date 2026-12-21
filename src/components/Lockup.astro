@@ -1,0 +1,57 @@
+---
+import Shield from "./Shield.astro";
+interface Props { id: string; variant?: "color" | "reverse"; class?: string }
+const { id, variant = "color", class: className } = Astro.props;
+---
+<span class:list={["lockup", `lockup--${variant}`, className]}>
+  <Shield id={id} variant={variant} class="lockup__shield" />
+  <span class="lockup__type">
+    <span class="lockup__name">Eyasu Mekonen</span>
+    <span class="lockup__sub">&amp; Associates <span class="lockup__dot"></span> Law Office</span>
+  </span>
+</span>
+
+<style>
+  .lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .lockup :global(.lockup__shield) {
+    width: 2.125rem;
+    height: auto;
+    flex: none;
+  }
+  .lockup__type {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .lockup__name {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+  .lockup__sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--rubric);
+  }
+  .lockup__dot {
+    width: 3px;
+    height: 3px;
+    background: currentColor;
+  }
+  .lockup--reverse .lockup__name,
+  .lockup--reverse .lockup__sub {
+    color: #fff;
+  }
+</style>

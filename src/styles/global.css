@@ -1,0 +1,361 @@
+@import "@fontsource-variable/noto-serif-display/wght.css";
+@import "@fontsource-variable/noto-serif/wght.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+/* Ethiopic faces download only when Ethiopic glyphs appear (unicode-range). */
+@import "@fontsource-variable/noto-serif-ethiopic/wght.css";
+@import "@fontsource-variable/noto-sans-ethiopic/wght.css";
+
+:root {
+  /* Ink */
+  --paper: #ffffff;
+  --ink: #0b1238;          /* navy, darkened from the logo blue */
+  --ink-2: #2b3256;        /* secondary text */
+  --ink-3: #555b78;        /* metadata */
+  --rubric: #cd0100;       /* logo red: rubric only */
+  --link: #011a76;         /* logo blue: clickable only */
+  --rule: #d5d8e3;         /* hairline ruling */
+  --rule-strong: #0b1238;
+  --footer-text: #c3c7dc;
+
+  /* Type */
+  --font-display: "Noto Serif Display Variable", "Noto Serif Ethiopic Variable", Georgia, serif;
+  --font-text: "Noto Serif Variable", "Noto Serif Ethiopic Variable", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", "Noto Sans Ethiopic Variable", system-ui, sans-serif;
+
+  --fs-display: clamp(2.5rem, 1.1rem + 4.4vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.25rem + 2.3vw, 3.375rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-lede: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
+  --fs-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --fs-sans: 0.9375rem;
+  --fs-micro: 0.8125rem;
+
+  /* Space: one rhythm */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: clamp(4.5rem, 3rem + 5vw, 8rem);
+
+  --gutter: clamp(1rem, 0.5rem + 1.6vw, 2rem);
+  --pad: clamp(1.25rem, 0.5rem + 3.5vw, 3.5rem);
+  --max: 84rem;
+  /* one column of the 12-column codex grid */
+  --col: calc((min(100vw, var(--max)) - 2 * var(--pad) - 11 * var(--gutter)) / 12);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--ink) var(--paper);
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--rubric);
+}
+
+::selection {
+  background: var(--rubric);
+  color: #fff;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+:where(ul[role="list"], ol[role="list"]) {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.rubric {
+  color: var(--rubric);
+  font-style: normal;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--s-3) var(--s-4);
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sans);
+}
+
+.skip:focus {
+  top: var(--s-3);
+}
+
+/* ---------- The codex grid ---------- */
+
+.codex {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.col-text {
+  grid-column: 1 / span 8;
+}
+
+.col-margin {
+  grid-column: 10 / span 3;
+  border-left: 1px solid var(--rule);
+  padding-left: var(--gutter);
+}
+
+.col-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 62rem) {
+  .col-text,
+  .col-margin {
+    grid-column: 1 / -1;
+  }
+
+  .col-margin {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: var(--s-5);
+    margin-top: var(--s-7);
+  }
+}
+
+/* ---------- Shared pieces ---------- */
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.instrument {
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-3);
+}
+
+.meta {
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  line-height: 1.5;
+  color: var(--ink-3);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 3rem;
+  padding: 0 var(--s-5);
+  background: var(--link);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sans);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 1px solid var(--link);
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.button svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.button:hover svg {
+  transform: translateX(3px);
+}
+
+.button--light {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+
+.button--light:hover {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Secondary action on a dark photographic ground. */
+.button--outline {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.55);
+  color: #fff;
+}
+
+.button--outline:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+
+.button--small {
+  min-height: 2.5rem;
+  padding: 0 var(--s-4);
+  font-size: var(--fs-micro);
+}
+
+.text-link {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sans);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  text-decoration: none;
+}
+
+.text-link span {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.text-link:hover span {
+  text-decoration-color: var(--link);
+}
+
+.text-link svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.text-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Section rhythm: more space above a heading than below */
+.section {
+  padding-block: var(--s-9) 0;
+}
+
+.section-head {
+  margin-bottom: var(--s-7);
+  align-items: end;
+}
+
+.section-head h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+}
+
+.section-head .col-margin p {
+  font-size: var(--fs-sans);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

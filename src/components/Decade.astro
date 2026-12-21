@@ -1,0 +1,332 @@
+---
+interface Props {
+  /** Show the firm's figures under "Today". Off where the page does not need them. */
+  figures?: boolean;
+  class?: string;
+}
+const { figures = true, class: className } = Astro.props;
+// The Decade: the firm's ten years drawn as a ruler, milestones from the live About page.
+const YEARS = Array.from({ length: 11 }, (_, i) => 2016 + i);
+const milestones = [
+  { year: 2016, side: "above", text: "Founded in Addis Ababa." },
+  { year: 2022, side: "above", text: "Banking & Finance and IP join the practice; the firm joins the International Bar Association." },
+  { year: 2025, side: "below-end", text: "A dedicated Real Estate and Property Law practice." },
+];
+const milestoneYears = new Set([...milestones.map((m) => m.year), 2026]);
+const record = [
+  { figure: "10", unit: "+", caption: "Expert attorneys" },
+  { figure: "9", unit: "", caption: "Practice areas" },
+  { figure: "80", unit: "%+", caption: "Cases won" },
+];
+---
+<!-- The Decade -->
+<div class:list={["codex decade", className]} data-decade>
+  <div class="decade__ruler" role="img" aria-label="Timeline of the firm, 2016 to 2026">
+    <span class="decade__line" aria-hidden="true"></span>
+    <ol role="list" class="decade__years" aria-hidden="true">
+      {YEARS.map((y, i) => (
+        <li class:list={["decade__tick", { "is-mark": milestoneYears.has(y), "is-now": y === 2026 }]} style={`--x: ${i * 10}%; --i: ${i}`}>
+          <span>{y}</span>
+        </li>
+      ))}
+    </ol>
+    <ol role="list" class="decade__events" aria-hidden="true">
+      {milestones.map((m) => (
+        <li class={`decade__event decade__event--${m.side}`} style={`--x: ${(m.year - 2016) * 10}%; --i: ${m.year - 2016}`}>
+          <span class="decade__event-year">{m.year}</span>
+          <span class="decade__event-text">{m.text}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <!-- The same chronology as a list, for assistive tech and narrow screens -->
+  <ol role="list" class="decade__list">
+    {milestones.map((m) => (
+      <li><span class="decade__list-year">{m.year}</span> <span>{m.text}</span></li>
+    ))}
+  </ol>
+  <div class:list={["decade__today", { "decade__today--plain": !figures }]}>
+    <div class="decade__today-head">
+      <p class="label decade__today-label"><span>2026</span> · Today</p>
+      <p class="decade__today-text">A dedicated desk for Capital Markets and Stock Exchange matters.</p>
+    </div>
+    {figures && <ul role="list" class="decade__record">
+      {record.map((r) => (
+        <li>
+          <span class="decade__figure">{r.figure}<span class="decade__unit">{r.unit}</span></span>
+          <span class="decade__caption">{r.caption}</span>
+        </li>
+      ))}
+    </ul>}
+  </div>
+</div>
+
+<script>
+  // The Decade: draw the ruler once, when it scrolls into view (content stays visible without JS).
+  const decade = document.querySelector<HTMLElement>("[data-decade]");
+  if (decade && matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+    decade.classList.add("is-armed");
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          decade.classList.add("is-drawn");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(decade);
+  }
+</script>
+
+<style>
+  /* ---------- The Decade: ten years ruled, arriving at today's record ---------- */
+  .decade {
+    margin-top: var(--s-9);
+    align-items: stretch;
+  }
+  .decade__ruler {
+    grid-column: 1 / span 9;
+    position: relative;
+    height: 17rem;
+    --line-y: 8.5rem;
+  }
+  .decade__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--line-y);
+    height: 1px;
+    background: var(--ink);
+    transform-origin: left center;
+  }
+  .decade__years {
+    position: absolute;
+    inset: 0;
+  }
+  .decade__tick {
+    position: absolute;
+    left: var(--x);
+    top: var(--line-y);
+    width: 1px;
+    height: 0.5rem;
+    background: var(--rule-strong);
+  }
+  .decade__tick.is-mark {
+    height: 0.875rem;
+  }
+  .decade__tick.is-now {
+    top: calc(var(--line-y) - 0.75rem);
+    height: 1.625rem;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--rubric);
+  }
+  .decade__tick span {
+    position: absolute;
+    top: 1.375rem;
+    left: 0;
+    translate: -50% 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .decade__tick.is-now span {
+    display: none;
+  }
+  .decade__tick:first-child span {
+    translate: 0 0;
+  }
+  .decade__tick.is-mark span {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .decade__events {
+    position: absolute;
+    inset: 0;
+  }
+  .decade__event {
+    position: absolute;
+    left: var(--x);
+    width: min(17rem, 30%);
+    display: grid;
+    gap: var(--s-1);
+    padding-left: var(--s-3);
+    border-left: 1px solid var(--rule);
+  }
+  .decade__event--above {
+    bottom: calc(100% - var(--line-y));
+    padding-bottom: var(--s-4);
+  }
+  .decade__event--below-end {
+    top: calc(var(--line-y) + 3.25rem);
+    left: auto;
+    right: calc(100% - var(--x));
+    padding-left: 0;
+    padding-right: var(--s-3);
+    border-left: 0;
+    border-right: 1px solid var(--rule);
+    text-align: right;
+    justify-items: end;
+  }
+  .decade__event-year {
+    display: none;
+  }
+  .decade__event-text {
+    font-family: var(--font-text);
+    font-size: 0.96875rem;
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 30ch;
+    text-wrap: pretty;
+  }
+  .decade__list {
+    display: none;
+  }
+
+  /* Today straddles the line like the milestones: what is new above it, the record below it. */
+  .decade__today {
+    grid-column: 10 / -1;
+    display: grid;
+    grid-template-rows: 8.5rem auto;
+    align-content: start;
+  }
+  .decade__today-head {
+    align-self: end;
+    display: grid;
+    gap: var(--s-2);
+    padding-bottom: var(--s-4);
+  }
+  .decade__today-label span {
+    color: var(--rubric);
+  }
+  .decade__today-text {
+    font-family: var(--font-text);
+    font-size: 0.96875rem;
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 28ch;
+  }
+  /* Without figures, the rule only carries the ruler's line across; narrow screens have no ruler to continue. */
+  @media (min-width: 62.01rem) {
+    .decade__today--plain .decade__today-head {
+      box-shadow: 0 1px 0 var(--ink);
+    }
+  }
+  .decade__record {
+    border-top: 1px solid var(--ink);
+  }
+  .decade__record li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-4);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--rule);
+  }
+  .decade__figure {
+    min-width: 4.25ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.5rem + 1.6vw, 3.25rem);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    font-variant-numeric: lining-nums;
+    color: var(--ink);
+  }
+  .decade__unit {
+    margin-left: 0.05em;
+    font-family: var(--font-text);
+    font-size: 0.5em;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+  .decade__caption {
+    font-family: var(--font-text);
+    font-size: 1rem;
+    color: var(--ink-2);
+  }
+
+  /* Draw-in, once. Armed only when JS and motion are available, so the default is fully visible. */
+  .decade.is-armed .decade__line {
+    transform: scaleX(0);
+  }
+  .decade.is-armed .decade__tick,
+  .decade.is-armed .decade__event,
+  .decade.is-armed .decade__today {
+    opacity: 0;
+  }
+  .decade.is-drawn .decade__line {
+    transform: none;
+    transition: transform 2.2s var(--ease-out);
+  }
+  .decade.is-drawn .decade__tick {
+    opacity: 1;
+    transition: opacity 0.5s var(--ease-out) calc(var(--i) * 0.16s);
+  }
+  .decade.is-drawn .decade__event {
+    opacity: 1;
+    transition: opacity 0.7s var(--ease-out) calc(0.3s + var(--i) * 0.16s);
+  }
+  .decade.is-drawn .decade__today {
+    opacity: 1;
+    transition: opacity 0.9s var(--ease-out) 1.9s;
+  }
+
+  /* Narrow screens: the ruler turns into a vertical chronology. */
+  @media (max-width: 62rem) {
+    .decade__ruler {
+      display: none;
+    }
+    .decade__list {
+      grid-column: 1 / -1;
+      display: grid;
+      border-left: 1px solid var(--ink);
+      padding-left: var(--s-5);
+      gap: var(--s-5);
+    }
+    .decade__list li {
+      position: relative;
+      display: grid;
+      gap: var(--s-1);
+      font-family: var(--font-text);
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    .decade__list li::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--s-5));
+      top: 0.7em;
+      width: 0.75rem;
+      height: 1px;
+      background: var(--ink);
+    }
+    .decade__list-year {
+      font-family: var(--font-sans);
+      font-size: var(--fs-micro);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .decade__today {
+      grid-column: 1 / -1;
+      grid-template-rows: auto auto;
+      padding-top: var(--s-6);
+      opacity: 1 !important;
+    }
+  }
+  /* Wide screens: the visual ruler stands in for the list, which stays for screen readers. */
+  @media (min-width: 62.01rem) {
+    .decade__list {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

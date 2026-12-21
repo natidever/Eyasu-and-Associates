@@ -1,0 +1,273 @@
+---
+import { Image } from "astro:assets";
+import retina from "../assets/clients/retina.png";
+import accuTech from "../assets/clients/accu-tech.png";
+
+/*
+ * All six testimonials from https://eyasulaw.com/, each cut to its strongest sentence and set on its own card. The words are
+ * the clients' own: cuts are marked with an ellipsis and nothing is reworded (a closing full stop is
+ * added where the live text has none). [brackets] mark the passage that stays in full ink.
+ *
+ * TO CONFIRM: the live site credits one of these to Cradle ICT Consultancy, but its full text speaks
+ * for "one of Ethiopia's most ambitious and complex independent power projects".
+ */
+const voices = [
+  {
+    name: "Advantech Network and Communication Systems PLC",
+    text: "We recommend Eyasu Mekonen Law Office [without reservation] for any engagement requiring specialized legal advisory or sector-specific expertise in corporate sector.",
+  },
+  {
+    name: "Retina Pharmaceuticals",
+    note: "With the firm for 6 years",
+    logo: retina,
+    text: "They have proven particularly adept at maintaining [high standards of reliability and responsiveness], even when operating under the most demanding timelines.",
+  },
+  {
+    name: "Accu-Tech Diagnostics",
+    logo: accuTech,
+    text: "Eyasu Mekonen and Associates Law Office excels, and has made significant contributions in … Delivering [tangible results] by proactively identifying and neutralizing potential legal risks.",
+  },
+  {
+    name: "Adolina Properties PLC",
+    text: "This strategic foresight, coupled with meticulous attention to detail, has been instrumental in [strengthening our institutional compliance] and overall stability.",
+  },
+  {
+    name: "Cradle ICT Consultancy PLC",
+    text: "…Eyasu Mekonen and Associates Law Office expertise in Ethiopian administrative law has ensured that our licensing, exploration permits, and land use rights [remain in full compliance], mitigating the risks of bureaucratic delays.",
+  },
+  {
+    name: "Sol-Zer Real Estate PLC",
+    note: "With the firm for 2 years",
+    text: "Throughout this tenure, the firm has consistently demonstrated a high level of [professional competence and integrity].",
+  },
+];
+
+/** Words with their reading order (the drawn mark opens each quotation, so no quote marks here), so the ink can follow it. */
+const words = (text: string) => {
+  let marked = false;
+  return text.split(" ").map((raw) => {
+    if (raw.includes("[")) marked = true;
+    const [body, tail = ""] = raw.replace("[", "").split("]");
+    const word = { body, tail, key: marked };
+    if (raw.includes("]")) marked = false;
+    return word;
+  });
+};
+---
+
+<!-- Our clients, in their words: six cards, all in view -->
+<section class="section voices" aria-labelledby="voices-title">
+  <div class="codex section-head">
+    <h2 id="voices-title" class="col-text">In our clients’ <em class="rubric">words</em>.</h2>
+  </div>
+  <div class="codex">
+    <ul role="list" class="col-full voices__grid">
+      {voices.map((v, n) => (
+        <li class:list={["card", { "card--lead": n === 0 }]} style={`--n:${n}`}>
+          <figure>
+            <svg class="card__mark" viewBox="0 0 40 30" aria-hidden="true" focusable="false">
+              <path d="M0 30V18C0 7.5 5.6 1.6 15.5 0l1.6 3.6C11 5.4 8.3 9 8 14h8v16H0Zm22.9 0V18C22.9 7.5 28.5 1.6 38.4 0L40 3.6C33.9 5.4 31.2 9 30.9 14h8v16H22.9Z" fill="currentColor" />
+            </svg>
+            <blockquote>
+              <p>
+                {words(v.text).map((w, i) => (
+                  <><span class:list={["word", { key: w.key }]} style={`--i:${i}`}>{w.body}{w.tail && <span class="tail">{w.tail}</span>}</span>{" "}</>
+                ))}
+              </p>
+            </blockquote>
+            <figcaption>
+              <span class="card__who">
+                <span class="card__name">{v.name}</span>
+                {v.note && <span class="card__note">{v.note}</span>}
+              </span>
+              {v.logo && <Image src={v.logo} alt="" height={96} class="card__logo" loading="lazy" />}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  // The cards settle in, and their words are written in, as the grid scrolls into view.
+  const grid = document.querySelector<HTMLElement>(".voices__grid");
+  if (grid && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cards = grid.querySelectorAll<HTMLElement>(".card");
+    cards.forEach((card) => card.classList.add("is-waiting"));
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-written");
+          seen.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.3 },
+    );
+    cards.forEach((card) => seen.observe(card));
+  }
+</script>
+
+<style>
+  .voices__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  /* ---------- The card ---------- */
+  .card {
+    display: flex;
+    background: #f3f4f8;
+  }
+  .card figure {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 24rem;
+    padding: var(--s-6) var(--s-6) var(--s-5);
+  }
+  .card__mark {
+    width: 2rem;
+    height: auto;
+    color: var(--ink);
+  }
+  .card blockquote {
+    flex: 1;
+    margin-top: var(--s-5);
+  }
+  .card blockquote p {
+    font-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    color: var(--ink-2);
+  }
+  .word {
+    white-space: nowrap; /* no breaks at hyphens */
+  }
+  .key {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .tail {
+    color: var(--ink-2);
+    font-weight: 400;
+  }
+  .card figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-height: 4.25rem;
+    margin-top: var(--s-6);
+    padding-top: var(--s-4);
+    border-top: 1px solid #d5d8e3;
+  }
+  .card__who {
+    display: grid;
+    gap: 2px;
+  }
+  .card__name {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .card__note {
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    color: var(--ink-3);
+  }
+  .card__logo {
+    flex: none;
+    width: auto;
+    height: 2.25rem;
+    mix-blend-mode: multiply;
+  }
+
+  /* The lead card: the shortest, strongest recommendation, inverted to navy. */
+  .card--lead {
+    background: var(--ink);
+  }
+  .card--lead .card__mark {
+    color: #ff4a3d;
+  }
+  .card--lead blockquote p {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.25rem + 0.7vw, 1.875rem);
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    color: #aab0cf;
+  }
+  .card--lead .key {
+    color: #fff;
+    font-weight: inherit;
+  }
+  .card--lead .tail {
+    color: #aab0cf;
+  }
+  .card--lead figcaption {
+    border-top-color: rgb(255 255 255 / 0.18);
+  }
+  .card--lead .card__name {
+    color: #fff;
+  }
+
+  @media (max-width: 62rem) {
+    .voices__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .card figure {
+      min-height: 22rem;
+    }
+  }
+  @media (max-width: 40rem) {
+    .voices__grid {
+      grid-template-columns: 1fr;
+    }
+    .card figure {
+      min-height: 0;
+      padding: var(--s-5) var(--s-5) var(--s-4);
+    }
+  }
+
+  /* Motion: each card rises a little in turn, then its words are written in. */
+  @media (prefers-reduced-motion: no-preference) {
+    .card.is-waiting {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    .card.is-waiting.is-written {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.8s var(--ease-out) calc(var(--n) * 90ms),
+        transform 1s var(--ease-out) calc(var(--n) * 90ms);
+    }
+    .is-waiting .word,
+    .is-waiting .tail {
+      color: #b3b8cd;
+    }
+    .card--lead.is-waiting .word,
+    .card--lead.is-waiting .tail {
+      color: #4a5180;
+    }
+    .is-waiting.is-written .word,
+    .is-waiting.is-written .tail {
+      color: var(--ink-2);
+      transition: color 0.7s var(--ease-out) calc(var(--n) * 90ms + 300ms + var(--i) * 18ms);
+    }
+    .is-waiting.is-written .key {
+      color: var(--ink);
+    }
+    .card--lead.is-waiting.is-written .word,
+    .card--lead.is-waiting.is-written .tail {
+      color: #aab0cf;
+    }
+    .card--lead.is-waiting.is-written .key {
+      color: #fff;
+    }
+  }
+</style>

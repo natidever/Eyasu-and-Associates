@@ -1,0 +1,78 @@
+---
+/**
+ * The closing call, shared by every page: one pale panel, the same ground as the Practice Rail
+ * plates and Insight covers. Headline and one line on the left, the action on the right.
+ * Address, second number and hours are in the footer below.
+ */
+import Arrow from "./Arrow.astro";
+---
+<section class="section close" aria-labelledby="close-title">
+  <div class="codex">
+    <div class="close__panel col-full">
+      <div class="close__text">
+        <h2 id="close-title" class="close__title">Tell us about your <em class="rubric">matter</em>.</h2>
+        <p class="close__lede">
+          The first consultation is complimentary. We reply within one business day, in English or Amharic.
+        </p>
+      </div>
+      <div class="close__act">
+        <a class="button" href="/contact">Book a Consultation <Arrow /></a>
+        <p class="close__call">or call <a href="tel:+251911377596">+251 911 377 596</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .close__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--s-7) var(--s-8);
+    padding: clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
+    background: #f3f4f8;
+  }
+  .close__title {
+    font-size: var(--fs-h2);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+  }
+  .close__lede {
+    margin-top: var(--s-5);
+    max-width: 46ch;
+    font-size: var(--fs-lede);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .close__act {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-4);
+  }
+  .close__call {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    color: var(--ink-3);
+  }
+  .close__call a {
+    color: var(--ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .close__call a:hover {
+    color: var(--link);
+  }
+  @media (max-width: 52rem) {
+    .close__panel {
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+  }
+  @media (max-width: 40rem) {
+    .close__panel {
+      margin-inline: calc(-1 * var(--pad));
+      padding: var(--s-7) var(--pad);
+    }
+  }
+</style>

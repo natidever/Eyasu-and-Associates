@@ -1,0 +1,176 @@
+---
+import { Image } from "astro:assets";
+import Arrow from "./Arrow.astro";
+import room from "../assets/team/eyasu-room.jpg";
+---
+
+<!-- The firm: the Principal Attorney in the firm's own office, the record said once beside the portrait -->
+<section class="partner" aria-labelledby="firm-title">
+  <figure class="partner__photo">
+    <Image
+      src={room}
+      alt="Eyasu Mekonen seated in an armchair in the office, in a navy pinstripe suit"
+      widths={[480, 720, 1011]}
+      sizes="(max-width: 56rem) 100vw, 50vw"
+      quality={88}
+      loading="lazy"
+    />
+  </figure>
+  <div class="codex partner__inner">
+    <div class="partner__copy">
+      <h2 id="firm-title" class="partner__title">
+        <span class="partner__line">Ten years in practice.</span>{" "}
+        <span class="partner__line"><em class="rubric">More than 80%</em> of cases won.</span>
+      </h2>
+      <p class="partner__lede">
+        The firm was founded by Eyasu Mekonen, whose career of over 18 years spans the private
+        sector, government and academia. More than ten expert attorneys now work across nine practice areas.
+      </p>
+      <a class="text-link partner__more" href="/about"><span>About the firm</span> <Arrow size={12} /></a>
+      <p class="partner__name"><span>Eyasu Mekonen</span> Founder and Principal Attorney</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partner {
+    position: relative;
+    display: grid;
+    min-height: min(44rem, 49vw);
+    margin-top: var(--s-9);
+    overflow: clip;
+    background: var(--ink);
+    color: #fff;
+  }
+  .partner__photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 50%;
+    margin: 0;
+    overflow: clip;
+  }
+  .partner__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+  /* The room runs out into the navy page: no frame, no edge. */
+  .partner__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, var(--ink), rgb(11 18 56 / 0.7) 12%, transparent 38%),
+      linear-gradient(to top, rgb(11 18 56 / 0.6), transparent 30%);
+  }
+  .partner__inner {
+    position: relative;
+    width: 100%;
+    align-items: stretch;
+  }
+  .partner__copy {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: var(--s-7);
+  }
+  .partner__title {
+    font-size: var(--fs-h2);
+    line-height: 1.1;
+  }
+  .partner__line {
+    display: block;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+  .partner__line:first-child {
+    max-width: none;
+  }
+  .partner .rubric {
+    color: #ff4a3d;
+  }
+  .partner__lede {
+    max-width: 40ch;
+    margin-top: var(--s-6);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: #cfd3e6;
+    text-wrap: pretty;
+  }
+  .partner__more {
+    margin-top: var(--s-6);
+    color: #fff;
+  }
+  .partner__more span {
+    text-decoration-color: rgb(255 255 255 / 0.45);
+  }
+  .partner__more:hover span {
+    text-decoration-color: #fff;
+  }
+  .partner :focus-visible {
+    outline-color: #fff;
+  }
+  .partner__name {
+    margin-top: var(--s-7);
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    line-height: 1.5;
+    color: #cfd3e6;
+  }
+  .partner__name span {
+    display: block;
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  /* One slow settle as the portrait enters. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .partner__photo :global(img) {
+        transform-origin: 50% 25%;
+        animation: partner-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 55%;
+      }
+    }
+  }
+  @keyframes partner-settle {
+    from {
+      transform: scale(1.07);
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .partner {
+      display: block;
+      min-height: 0;
+    }
+    .partner__photo {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 40rem;
+    }
+    .partner__photo :global(img) {
+      object-position: 50% 12%;
+    }
+    .partner__photo::after {
+      background: linear-gradient(to top, var(--ink), rgb(11 18 56 / 0.5) 14%, transparent 36%);
+    }
+    .partner__copy {
+      grid-column: 1 / -1;
+      padding-block: var(--s-5) var(--s-8);
+    }
+    /* The name belongs to the portrait, so it comes first here. */
+    .partner__name {
+      order: -1;
+      margin: 0 0 var(--s-6);
+    }
+  }
+</style>

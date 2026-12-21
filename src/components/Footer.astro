@@ -1,0 +1,182 @@
+---
+import { getCollection } from "astro:content";
+import Lockup from "./Lockup.astro";
+
+const areas = (await getCollection("practiceAreas")).sort((a, b) => a.data.order - b.data.order);
+---
+<footer class="site-footer">
+  <div class="codex site-footer__top">
+    <div class="site-footer__brand">
+      <Lockup id="ftr" variant="reverse" />
+      <p>A full-service law office in Addis Ababa, advising Ethiopian businesses and international investors since 2016.</p>
+    </div>
+
+    <nav class="site-footer__col site-footer__areas" aria-label="Practice areas">
+      <h2 class="site-footer__head">Practice Areas</h2>
+      <ul role="list">
+        {areas.map((a) => <li><a href={`/practice-areas/${a.id}`}>{a.data.title}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col site-footer__firm" aria-label="Firm">
+      <h2 class="site-footer__head">The Firm</h2>
+      <ul role="list">
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/contact">Book a Consultation</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__col site-footer__contact">
+      <h2 class="site-footer__head">Office</h2>
+      <address>
+        Helzier Tower, 10th floor, Office 1006<br />
+        Bole Medhanealem, Addis Ababa, Ethiopia
+      </address>
+      <p>
+        <a href="tel:+251911377596">+251 911 377 596</a><br />
+        <a href="tel:+251999015821">+251 999 015 821</a><br />
+        <a href="mailto:info@eyasulaw.com">info@eyasulaw.com</a>
+      </p>
+      <dl class="site-footer__hours">
+        <div><dt>Mon–Fri</dt><dd>8:30–17:30</dd></div>
+        <div><dt>Sat</dt><dd>9:00–13:00 by appointment</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="codex site-footer__base">
+    <p>© 2026 Eyasu Mekonen &amp; Associates Law Office</p>
+    <p>Information on this site is not legal advice and does not create an attorney–client relationship.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--s-9);
+    background: var(--ink);
+    color: var(--footer-text);
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    line-height: 1.6;
+  }
+  .site-footer :focus-visible {
+    outline-color: #fff;
+  }
+  .site-footer ::selection {
+    background: #fff;
+    color: var(--ink);
+  }
+  .site-footer__top {
+    padding-block: var(--s-8) var(--s-7);
+    row-gap: var(--s-7);
+  }
+  .site-footer__brand {
+    grid-column: 1 / span 3;
+    display: grid;
+    align-content: start;
+    gap: var(--s-5);
+  }
+  .site-footer__brand p {
+    max-width: 30ch;
+  }
+  .site-footer__areas {
+    grid-column: 5 / span 3;
+  }
+  .site-footer__firm {
+    grid-column: 8 / span 2;
+  }
+  .site-footer__contact {
+    grid-column: 10 / span 3;
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+  }
+  .site-footer__head {
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: var(--s-4);
+  }
+  .site-footer__contact .site-footer__head {
+    margin-bottom: 0;
+  }
+  .site-footer ul {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .site-footer a {
+    color: var(--footer-text);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--rubric);
+  }
+  address {
+    font-style: normal;
+  }
+  .site-footer__hours {
+    display: grid;
+    gap: var(--s-1);
+    font-variant-numeric: tabular-nums;
+  }
+  .site-footer__hours div {
+    display: flex;
+    gap: var(--s-3);
+  }
+  .site-footer__hours dt {
+    min-width: 3.75rem;
+    color: #fff;
+  }
+  .site-footer__hours dd {
+    white-space: nowrap;
+  }
+  .site-footer__base {
+    padding-block: 0 var(--s-5);
+    font-size: var(--fs-micro);
+    row-gap: var(--s-2);
+  }
+  .site-footer__base::before {
+    content: "";
+    grid-column: 1 / -1;
+    height: 1px;
+    margin-bottom: var(--s-5);
+    background: rgb(255 255 255 / 0.14);
+  }
+  .site-footer__base p:first-child {
+    grid-column: 1 / span 4;
+  }
+  .site-footer__base p:last-child {
+    grid-column: 6 / -1;
+  }
+
+  @media (max-width: 70rem) {
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+    .site-footer__areas {
+      grid-column: 1 / span 5;
+    }
+    .site-footer__firm {
+      grid-column: 6 / span 2;
+    }
+    .site-footer__contact {
+      grid-column: 9 / span 4;
+    }
+  }
+  @media (max-width: 44rem) {
+    .site-footer__areas,
+    .site-footer__firm,
+    .site-footer__contact,
+    .site-footer__base p:first-child,
+    .site-footer__base p:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

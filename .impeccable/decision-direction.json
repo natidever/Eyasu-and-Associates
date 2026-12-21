@@ -1,0 +1,149 @@
+{
+  "title": "Eyasu Mekonen & Associates: choose the visual world",
+  "question": "The roll assigned The Rubricated Text. Keep it, take an alternate, or re-roll. Every option keeps your pinned brief: white ground, navy leading, logo blue for links and buttons, logo red as a sparing accent, editorial restraint.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Rubricated Text",
+      "kicker": "THE ROLL",
+      "lineage": "Ethiopian manuscript rubrication: navy ink, red kept for the words that matter",
+      "thesis": "A firm rooted in Ethiopian text, written to international standard: the page is set like a ruled two-column codex, with red used only as rubric.",
+      "palette": ["#FFFFFF", "#0B1238", "#011A76", "#CD0100", "#DADDE7"],
+      "materials": ["ruled two-column text block on white", "red rubrics for headings and the one key word", "geometric band ornament drawn from the shield"],
+      "viewport": "A wide ruled text block: a large navy serif statement where one word ('newest law') is rubricated red. Beside it, a margin column lists the latest proclamations the firm has written on, with numbers and dates. Book a Consultation sits at the end of the first column.",
+      "risk": "Ethiopic manuscripts are mostly religious. Taken too literally it reads churchy or exotic to a foreign investor, so only the grammar is borrowed: ruling, rubric, margin, band. No icons, crosses or parchment.",
+      "raised": [
+        {"from": "challenger-particle-detector", "raise": "The first viewport holds one law at a time: the newest proclamation the firm has analysed, with the practice areas it affects drawn off it."},
+        {"from": "challenger-risograph", "raise": "Strict ink discipline: every mark is navy ink or red rubric; blue appears only where something can be clicked. No tints, gradients or shadows."},
+        {"from": "challenger-sticker-accretion", "raise": "Chronology is structure: Insights stack newest first, and each item's date is a heading, not metadata."},
+        {"from": "challenger-film-strip", "raise": "A running margin carries reference codes (proclamation numbers, dates, practice area) beside the body text, like edge codes on film."},
+        {"from": "challenger-deep-dive", "raise": "One vertical ruling governs every line: text sits on a visible hairline ruling in key sections, so the grid itself reads as rigour."}
+      ],
+      "comp": ".impeccable/mocks/decision/assigned.webp",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "header: shield lockup / nav / Book a Consultation", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "rubricated statement (serif, one red word)", "x": 0, "y": 1, "w": 8, "h": 4, "accent": true},
+        {"label": "margin: newest proclamations + dates", "x": 9, "y": 1, "w": 3, "h": 4},
+        {"label": "band ornament", "x": 0, "y": 5, "w": 12, "h": 1},
+        {"label": "column I: practice areas as ruled index", "x": 0, "y": 6, "w": 6, "h": 4},
+        {"label": "column II: firm, clients, testimony", "x": 6, "y": 6, "w": 6, "h": 4}
+      ]}
+    },
+    {
+      "id": "model-pick",
+      "label": "The Regulatory Register",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "the law-change trackers compliance teams read daily",
+      "thesis": "The home page as a live register of Ethiopian legal change: each new proclamation as a dated entry, with the firm's analysis attached.",
+      "palette": ["#FFFFFF", "#0B1238", "#011A76", "#CD0100", "#EEF0F5"],
+      "materials": ["tabular register rows", "proclamation numbers in tabular figures", "status tags by practice area"],
+      "viewport": "A headline about practising on Ethiopia's newest law, above a ruled register of the latest five proclamations (number, title, date, practice area, Insight link) and a filter by practice area.",
+      "risk": "The most familiar version of 'current on the law'. It can read as a SaaS dashboard rather than a firm you would trust with a matter.",
+      "comp": ".impeccable/mocks/decision/model-pick.webp",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "header", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "headline + Book a Consultation", "x": 0, "y": 1, "w": 7, "h": 3, "accent": true},
+        {"label": "practice-area filter", "x": 8, "y": 1, "w": 4, "h": 3},
+        {"label": "register: latest proclamations, dated rows", "x": 0, "y": 4, "w": 12, "h": 4},
+        {"label": "firm + attorneys", "x": 0, "y": 8, "w": 12, "h": 2}
+      ]}
+    },
+    {
+      "id": "challenger-patent-sheet",
+      "label": "The Drawing Sheet",
+      "verdict": "competitive",
+      "lineage": "utility patent drawing sheets",
+      "thesis": "The firm's practice drawn as one ruled sheet: numbered figures, with reference numerals linking each part to its explanation.",
+      "palette": ["#FFFFFF", "#0B1238", "#CD0100", "#011A76"],
+      "materials": ["navy ink line on white bond", "single ruled border", "red annotation ink for what is under examination"],
+      "viewport": "A ruled sheet headed with the firm name in spaced capitals. Figure 1 shows a transaction (investment into Ethiopia) broken into its legal parts, each numeral linking to a practice area.",
+      "case": "Fuses cleanly: practice areas become numbered parts of one client matter, which helps product clarity. It loses on audience fit, since investors don't recognise themselves in a patent sheet.",
+      "risk": "Diagrams can read as engineering rather than law, and the drawing must stay truthful to how matters actually run.",
+      "comp": ".impeccable/mocks/decision/challenger-patent-sheet.webp",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-patent-drawing-sheet-hero.webp"
+    },
+    {
+      "id": "challenger-particle-detector",
+      "label": "Event Display",
+      "verdict": "declined",
+      "lineage": "collider event displays",
+      "thesis": "One collision held still, with consequences radiating outward.",
+      "palette": ["#05070D", "#4A6A8C", "#F2D43A", "#D93A2B"],
+      "materials": ["near-black vacuum", "curved tracks", "calorimeter bars"],
+      "viewport": "A concentric ring display at centre.",
+      "risk": "Dark scientific spectacle contradicts the white, restrained brief.",
+      "case": "Fuses poorly: investors don't identify with physics, and the rings hide the offer.",
+      "kept": "One event held at a time: the hero holds the single newest law.",
+      "hero": "https://impeccable.style/worlds/cards/scientific-notation-particle-detector-event-display-hero.webp"
+    },
+    {
+      "id": "challenger-risograph",
+      "label": "Risograph System",
+      "verdict": "declined",
+      "lineage": "Riso spot-ink printing",
+      "thesis": "Spot inks misregistered on toothy paper.",
+      "palette": ["#F3EDE2", "#FF48B0", "#0078BF", "#FFE800"],
+      "materials": ["fluorescent spot ink", "grain"],
+      "viewport": "Cut-paper shapes out of register.",
+      "risk": "Playful and zine-like, the opposite of premium counsel.",
+      "case": "Fuses poorly on both axes for a law firm.",
+      "kept": "Strict spot-ink discipline: navy and red only, blue reserved for interaction.",
+      "hero": "https://impeccable.style/worlds/cards/risograph-web-system-hero.webp"
+    },
+    {
+      "id": "challenger-sticker-accretion",
+      "label": "Sticker Accretion",
+      "verdict": "declined",
+      "lineage": "road cases buried in stickers",
+      "thesis": "Layers of logos as chronology.",
+      "palette": ["#141414", "#E8C33A", "#D2342B", "#2F7DD1"],
+      "materials": ["die-cut vinyl", "adhesive scars"],
+      "viewport": "A surface of half-covered logos.",
+      "risk": "Illegible by design; fails a trust surface.",
+      "case": "Fuses poorly: legibility is the product.",
+      "kept": "Chronology as structure: the newest Insight sits on top, with its date as a heading.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-layered-sticker-accretion-hero.webp"
+    },
+    {
+      "id": "challenger-film-strip",
+      "label": "Hand-processed Film",
+      "verdict": "declined",
+      "lineage": "16mm hand-processed film",
+      "thesis": "Emulsion damage joins the image.",
+      "palette": ["#0D0D0D", "#9A9A96", "#E8792B"],
+      "materials": ["grain", "light leaks"],
+      "viewport": "Frame-by-frame strip.",
+      "risk": "Damage aesthetics undermine precision.",
+      "case": "Fuses poorly: wear contradicts rigour.",
+      "kept": "Edge codes: a running margin of proclamation numbers and dates.",
+      "hero": "https://impeccable.style/worlds/cards/cinema-cinematography-editing-hand-processed-film-bloom-hero.webp"
+    },
+    {
+      "id": "challenger-deep-dive",
+      "label": "Mesophotic Dive",
+      "verdict": "declined",
+      "lineage": "technical dive profiles",
+      "thesis": "Descent through depth stages.",
+      "palette": ["#06163A", "#2FC4D6", "#F2F4F5"],
+      "materials": ["abyssal blue", "marine snow"],
+      "viewport": "A vertical depth axis.",
+      "risk": "Immersive spectacle where the visitor needs a fast answer.",
+      "case": "Fuses poorly on both axes.",
+      "kept": "One vertical ruling governs every line of copy.",
+      "hero": "https://impeccable.style/worlds/cards/rivers-tides-ocean-depths-mesophotic-deep-dive-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": true},
+  "canon": true,
+  "canonCard": {
+    "label": "The international law firm standard",
+    "thesis": "What top international firms ship, executed impeccably: full-width hero photograph, serif headline, practice-area grid, people, insights.",
+    "palette": ["#FFFFFF", "#0B1238", "#011A76", "#CD0100"],
+    "materials": ["large real photography", "clean grid", "serif display with sans body"],
+    "viewport": "The firm's office or team photo full width, with a headline and Book a Consultation overlaid, followed by a practice-area grid.",
+    "risk": "Looks like every competing firm on purpose, and leans on photography the firm may not have at that quality.",
+    "comp": ".impeccable/mocks/decision/canon.webp"
+  },
+  "steer": true
+}

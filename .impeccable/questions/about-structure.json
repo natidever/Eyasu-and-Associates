@@ -1,0 +1,29 @@
+{
+ "title": "Choose the About page structure",
+ "question": "Same look as your approved home page. Only the composition changes. Which should the About page be?",
+ "options": [
+  {"id":"opening","label":"The Opening","kicker":"THE ROLL","lineage":"a full-window photograph that settles into the page",
+   "thesis":"The firm's own people fill the screen in navy, then the photograph draws in to a framed plate and returns to natural colour as you scroll.",
+   "palette":["#0b1238","#ffffff","#cd0100","#011a76"],"materials":["navy-toned photograph","drawn hairlines","one slow aperture"],
+   "viewport":"Full-bleed team photo toned navy, white serif headline low left, matching the home page hero.",
+   "risk":"Leans on the team photograph; it shows four people, while the team list has five.",
+   "comp":".impeccable/mocks/decision/about-opening.webp",
+   "wireframe":{"cols":12,"rows":14,"regions":[{"label":"Full-bleed team photo, navy","x":0,"y":0,"w":12,"h":4,"accent":true},{"label":"Headline","x":1,"y":2,"w":6,"h":1},{"label":"Our story","x":0,"y":5,"w":7,"h":2},{"label":"Photo settles here","x":8,"y":4,"w":4,"h":3,"accent":true},{"label":"Four principles, one ruled spread","x":0,"y":7,"w":12,"h":2},{"label":"Principal portrait + profile","x":0,"y":9,"w":12,"h":2},{"label":"Four attorneys","x":0,"y":11,"w":12,"h":1},{"label":"Ten-year ruler","x":0,"y":12,"w":12,"h":1},{"label":"Book a Consultation","x":0,"y":13,"w":12,"h":1}]}},
+  {"id":"held","label":"The Held Portrait","lineage":"a book with a fixed plate facing the text",
+   "thesis":"One tall photograph stays still on the right while the firm's story, principles and people pass beside it, dissolving to a new picture at each chapter.",
+   "palette":["#ffffff","#0b1238","#cd0100","#011a76"],"materials":["white paper","tall portrait plate","slow cross-dissolve"],
+   "viewport":"White page: large navy headline on the left, Eyasu Mekonen's portrait running full height on the right.",
+   "risk":"Quieter first impression than the home page; on phones the held picture becomes ordinary images.",
+   "comp":".impeccable/mocks/decision/about-held.webp",
+   "wireframe":{"cols":12,"rows":14,"regions":[{"label":"Held picture, full height, changes by chapter","x":7,"y":0,"w":5,"h":11,"accent":true},{"label":"Headline","x":0,"y":1,"w":6,"h":2},{"label":"Story","x":0,"y":4,"w":6,"h":2},{"label":"Four principles","x":0,"y":6,"w":6,"h":2},{"label":"The attorneys","x":0,"y":8,"w":6,"h":3},{"label":"Ten-year ruler","x":0,"y":11,"w":12,"h":2},{"label":"Book a Consultation","x":0,"y":13,"w":12,"h":1}]}},
+  {"id":"roll","label":"The Portrait Roll","lineage":"a row of chambers portraits",
+   "thesis":"The five attorneys stand side by side as tall monochrome portraits; the one you point at widens, gains colour and shows their profile.",
+   "palette":["#0b1238","#ffffff","#cd0100","#011a76"],"materials":["monochrome portraits","navy ground","widening panels"],
+   "viewport":"Short headline over five full-height portraits, edge to edge.",
+   "risk":"Puts four junior attorneys on equal footing with the Principal, and the source portraits vary in quality.",
+   "comp":".impeccable/mocks/decision/about-roll.webp",
+   "wireframe":{"cols":15,"rows":14,"regions":[{"label":"Headline","x":0,"y":0,"w":15,"h":2},{"label":"Principal (open)","x":0,"y":2,"w":5,"h":5,"accent":true},{"label":"Attorney","x":5,"y":2,"w":2,"h":5},{"label":"Attorney","x":7,"y":2,"w":3,"h":5},{"label":"Attorney","x":10,"y":2,"w":2,"h":5},{"label":"Attorney","x":12,"y":2,"w":3,"h":5},{"label":"Story","x":0,"y":8,"w":9,"h":1},{"label":"Four principles","x":0,"y":9,"w":15,"h":2},{"label":"Ten-year ruler","x":0,"y":11,"w":15,"h":2},{"label":"Book a Consultation","x":0,"y":13,"w":15,"h":1}]}}
+ ],
+ "reroll": true, "steer": true,
+ "buildPath": {"value":"code","toggle":true}
+}

@@ -1,0 +1,35 @@
+---
+/**
+ * The firm's shield monogram, redrawn as vector from images/eyasu-logo.png.
+ * variant "color": red left half, blue right half (the logo).
+ * variant "reverse": one-colour white, for the navy footer.
+ */
+interface Props {
+  id: string;
+  variant?: "color" | "reverse";
+  class?: string;
+  title?: string;
+}
+const { id, variant = "color", class: className, title } = Astro.props;
+const left = variant === "color" ? "#CD0100" : "#FFFFFF";
+const right = variant === "color" ? "#011A76" : "#FFFFFF";
+const d =
+  "M10 150 L320 6 L630 150 L630 520 C630 650 470 742 320 800 C170 742 10 650 10 520 Z " +
+  "M150 236 L320 160 L490 236 L490 336 L150 336 Z " +
+  "M150 464 L490 464 L490 520 C490 572 420 612 320 642 C220 612 150 572 150 520 Z";
+---
+<svg
+  class={className}
+  viewBox="0 0 640 806"
+  role={title ? "img" : undefined}
+  aria-hidden={title ? undefined : "true"}
+  aria-label={title}
+  focusable="false"
+>
+  <defs>
+    <clipPath id={`${id}-l`}><rect x="0" y="0" width="306" height="806" /></clipPath>
+    <clipPath id={`${id}-r`}><rect x="334" y="0" width="306" height="806" /></clipPath>
+  </defs>
+  <path d={d} fill={left} fill-rule="evenodd" clip-path={`url(#${id}-l)`} />
+  <path d={d} fill={right} fill-rule="evenodd" clip-path={`url(#${id}-r)`} />
+</svg>

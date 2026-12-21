@@ -1,0 +1,301 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Arrow from "../../components/Arrow.astro";
+import Close from "../../components/Close.astro";
+import InsightCover from "../../components/InsightCover.astro";
+import { getInsights, isoDate, longDate } from "../../lib/insights";
+
+export async function getStaticPaths() {
+  const insights = await getInsights();
+  return insights.map((insight) => {
+    const others = insights.filter((i) => i.id !== insight.id);
+    const same = others.filter((i) => i.data.practiceArea === insight.data.practiceArea);
+    const next = [...same, ...others.filter((i) => !same.includes(i))].slice(0, 3);
+    return { params: { slug: insight.id }, props: { insight, next } };
+  });
+}
+const { insight, next } = Astro.props;
+const { title, instrument, date, author, practiceArea, readingMinutes, summary } = insight.data;
+const { Content, headings } = await render(insight);
+const contents = headings.filter((h) => h.depth === 2);
+// Some articles open with their own summary: do not print it twice.
+const plain = (t = "") => t.replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+const repeats = summary && plain(insight.body).slice(0, 900).includes(plain(summary).slice(0, 90));
+// Only areas whose detail page is written are linked.
+const area = (await getCollection("practiceAreas")).find((a) => a.data.title === practiceArea && a.data.services);
+---
+<Base title={`${title} | Eyasu Mekonen & Associates`} description={summary ?? title}>
+  <article>
+    <header class="head codex">
+      <a class="text-link head__back" href="/insights"><Arrow size={12} /> <span>All Insights</span></a>
+      <h1 class="head__title">{title}</h1>
+      {summary && !repeats && <p class="head__summary">{summary}</p>}
+    </header>
+
+
+    <div class="codex body">
+      <div class="prose"><Content /></div>
+      <aside class="side" aria-label="About this Insight">
+        <dl class="side__facts">
+          <div><dt class="label">Author</dt><dd>{author}</dd></div>
+          <div><dt class="label">Published</dt><dd><time datetime={isoDate(date)}>{longDate(date)}</time>, {readingMinutes} min read</dd></div>
+          {instrument && <div><dt class="label">Law</dt><dd>{instrument}</dd></div>}
+          <div>
+            <dt class="label">Practice area</dt>
+            <dd>{area ? <a href={`/practice-areas/${area.id}`}>{practiceArea}</a> : practiceArea}</dd>
+          </div>
+        </dl>
+        {contents.length > 2 && (
+          <nav class="side__contents" aria-label="In this Insight">
+            <ol role="list" data-contents>
+              {contents.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            </ol>
+          </nav>
+        )}
+      </aside>
+      <p class="disclaimer">
+        This Insight is general information, not legal advice. For advice on your own situation, please speak with
+        one of our attorneys.
+      </p>
+    </div>
+  </article>
+
+  <section class="section codex" aria-labelledby="next-title">
+    <h2 id="next-title" class="col-full next__title">Read <em class="rubric">next</em>.</h2>
+    <ul role="list" class="col-full next__covers">
+      {next.map((item) => <li><InsightCover insight={item} /></li>)}
+    </ul>
+  </section>
+
+  <Close />
+</Base>
+
+<script>
+  // Mark the part being read in the contents list.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>("[data-contents] a")].map((a) => [decodeURIComponent(a.hash.slice(1)), a]),
+  );
+  const heads = [...document.querySelectorAll<HTMLElement>(".prose h2[id]")].filter((h) => links.has(h.id));
+  if (heads.length) {
+    let queued = false;
+    const mark = () => {
+      queued = false;
+      const current = heads.filter((h) => h.getBoundingClientRect().top < innerHeight * 0.35).at(-1);
+      for (const [id, a] of links) {
+        if (id === current?.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      }
+    };
+    addEventListener("scroll", () => {
+      if (!queued) { queued = true; requestAnimationFrame(mark); }
+    }, { passive: true });
+    mark();
+  }
+</script>
+
+<style>
+  .head {
+    padding-block: var(--s-7);
+    border-bottom: 1px solid var(--rule);
+  }
+  .head > * {
+    grid-column: 1 / -1;
+  }
+  .head__back {
+    justify-self: start;
+  }
+  .head__back :global(svg) {
+    transform: scaleX(-1);
+  }
+  .head__back:hover :global(svg) {
+    transform: scaleX(-1) translateX(3px);
+  }
+  .head__title {
+    grid-column: 1 / span 10;
+    margin-top: var(--s-7);
+    font-size: clamp(2.125rem, 1.2rem + 3vw, 4rem);
+    line-height: 1.07;
+  }
+  .head__summary {
+    grid-column: 1 / span 8;
+    margin-top: var(--s-5);
+    max-width: 60ch;
+    font-size: var(--fs-lede);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .body {
+    padding-top: var(--s-8);
+    align-items: start;
+  }
+  .prose {
+    grid-column: 1 / span 8;
+    min-width: 0;
+  }
+  .side {
+    grid-column: 10 / -1;
+    grid-row: 1;
+    position: sticky;
+    top: 7rem;
+    display: grid;
+    gap: var(--s-6);
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    padding-left: var(--gutter);
+    border-left: 1px solid var(--rule);
+    scrollbar-width: none;
+  }
+  .side__facts {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .side__facts dd {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .side__contents {
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--rule);
+  }
+  .side__contents ol {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .side__contents a {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    line-height: 1.4;
+    color: var(--ink-3);
+    text-decoration: none;
+  }
+  .side__contents a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  .side__contents a[aria-current] {
+    color: var(--rubric);
+    font-weight: 600;
+  }
+
+  .prose :global(:is(p, ul, ol, h2, h3)) {
+    max-width: 40rem;
+  }
+  .prose :global(p),
+  .prose :global(li) {
+    line-height: 1.72;
+  }
+  .prose :global(* + :is(p, ul, ol)) {
+    margin-top: 1.25em;
+  }
+  .prose :global(h2) {
+    margin-top: 2.1em;
+    font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+    line-height: 1.18;
+    scroll-margin-top: 7rem;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(h3) {
+    margin-top: 2em;
+    font-size: 1.25rem;
+    scroll-margin-top: 7rem;
+  }
+  .prose :global(:is(h2, h3) + *) {
+    margin-top: 0.75em;
+  }
+  .prose :global(:is(ul, ol)) {
+    padding-left: 1.4em;
+  }
+  .prose :global(li + li) {
+    margin-top: 0.7em;
+  }
+  .prose :global(li::marker) {
+    color: var(--rubric);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .prose :global(strong) {
+    font-weight: 600;
+  }
+  .prose :global(table) {
+    display: block;
+    width: 100%;
+    margin-top: 2em;
+    overflow-x: auto;
+    border-collapse: collapse;
+    border-top: 1px solid var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .prose :global(:is(th, td)) {
+    min-width: 11rem;
+    padding: var(--s-4) var(--s-5) var(--s-4) 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose :global(th) {
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .prose :global(td:first-child) {
+    font-weight: 500;
+  }
+
+  .disclaimer {
+    grid-column: 1 / span 8;
+    max-width: 40rem;
+    margin-top: var(--s-7);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  .next__title {
+    margin-bottom: var(--s-6);
+    font-size: var(--fs-h2);
+    line-height: 1.08;
+  }
+  .next__covers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+  @media (max-width: 62rem) {
+    .head__title,
+    .head__summary,
+    .prose,
+    .disclaimer {
+      grid-column: 1 / -1;
+    }
+    .side {
+      grid-column: 1 / -1;
+      position: static;
+      max-height: none;
+      margin-bottom: var(--s-7);
+      padding: 0 0 var(--s-6);
+      border-left: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .side__facts {
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    }
+    .side__contents {
+      display: none;
+    }
+    .next__covers {
+      grid-template-columns: 1fr;
+    }
+    .next__covers :global(.cover) {
+      min-height: 22rem;
+    }
+  }
+</style>

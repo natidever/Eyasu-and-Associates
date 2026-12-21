@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T18:59:16+00:00",
+  "title": "Design System: Eyasu Mekonen & Associates Law Office",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Codex Navy",
+        "canonical": "#0b1238",
+        "oklch": "oklch(20.4% 0.074 270.5)",
+        "tonalRamp": [
+          "#070a16",
+          "#1e2438",
+          "#37405e",
+          "#535f88",
+          "#7381ab",
+          "#98a4c7",
+          "#bfc8e3",
+          "#e8eeff"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "#2b3256",
+        "oklch": "oklch(32.9% 0.064 274.0)",
+        "tonalRamp": [
+          "#080a14",
+          "#202436",
+          "#3a405b",
+          "#575f83",
+          "#7780a6",
+          "#9ca4c3",
+          "#c2c8e0",
+          "#eaeefd"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Margin Ink",
+        "canonical": "#555b78",
+        "oklch": "oklch(47.8% 0.047 275.4)",
+        "tonalRamp": [
+          "#090b12",
+          "#212431",
+          "#3d4154",
+          "#5a607a",
+          "#7b819d",
+          "#9fa4bb",
+          "#c4c8da",
+          "#ebeef9"
+        ]
+      },
+      "rubric": {
+        "role": "secondary",
+        "displayName": "Rubric Red",
+        "canonical": "#cd0100",
+        "oklch": "oklch(53.3% 0.218 29.3)",
+        "tonalRamp": [
+          "#220000",
+          "#4f0000",
+          "#810000",
+          "#b70b06",
+          "#e04133",
+          "#f77a6a",
+          "#ffac9e",
+          "#ffddd2"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Logo Blue",
+        "canonical": "#011a76",
+        "oklch": "oklch(28.7% 0.157 264.0)",
+        "tonalRamp": [
+          "#020921",
+          "#10224c",
+          "#223e7d",
+          "#365cb1",
+          "#567fd7",
+          "#81a4eb",
+          "#aec9ff",
+          "#ddefff"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Pale Ruling",
+        "canonical": "#d5d8e3",
+        "oklch": "oklch(88.3% 0.015 273.8)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242529",
+          "#404248",
+          "#5e6169",
+          "#7f828b",
+          "#a3a5ac",
+          "#c7c9ce",
+          "#edeef2"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Ruling",
+        "canonical": "#0b1238",
+        "oklch": "oklch(20.4% 0.074 270.5)",
+        "tonalRamp": [
+          "#070a16",
+          "#1e2438",
+          "#37405e",
+          "#535f88",
+          "#7381ab",
+          "#98a4c7",
+          "#bfc8e3",
+          "#e8eeff"
+        ]
+      },
+      "footer-text": {
+        "role": "neutral",
+        "displayName": "Footer Ink",
+        "canonical": "#c3c7dc",
+        "oklch": "oklch(83.3% 0.030 277.2)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#23242d",
+          "#3f414d",
+          "#5d6071",
+          "#7e8193",
+          "#a1a4b3",
+          "#c6c8d3",
+          "#edeef5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero statement only; one rubric word at weight 500, sits on drawn ruling."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings and the closing call; one rubric word each."
+      },
+      "index-title": {
+        "displayName": "Index Title",
+        "purpose": "Practice-area names in the ruled codex index."
+      },
+      "date-numeral": {
+        "displayName": "Date Numeral",
+        "purpose": "Day and month heading of a chronology row."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3s and Insight titles; text face."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Lead testimonial (and firm lede at a slightly smaller clamp); text face, never the display face."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Standfirsts under headlines, 44-46ch, second ink."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "ui": {
+        "displayName": "Ui",
+        "purpose": "Nav, buttons, text links, margin prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase names for margin lists and data; never an eyebrow above a headline."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Bylines, dates, reading time, captions."
+      },
+      "instrument": {
+        "displayName": "Instrument",
+        "purpose": "Proclamation and directive codes; ink-3 at rest, red only while the row is hovered or focused."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for every transition and the load animation."
+      },
+      {
+        "name": "rule-in",
+        "value": "clip-path inset(0 100% 0 0) to inset(0), 1.6s ease-out, once on load",
+        "purpose": "Hero ruling draws in left to right."
+      },
+      {
+        "name": "settle",
+        "value": "translateY(-0.06em) to none, 1.1s ease-out",
+        "purpose": "Hero text settles onto its ruling."
+      },
+      {
+        "name": "rule-draw",
+        "value": "transform scaleX(0) to scaleX(1), 0.6s ease-out",
+        "purpose": "Red hover rules on the gloss and codex index rows."
+      },
+      {
+        "name": "nav-underline",
+        "value": "background-size 0 to 100% 1px, 0.4s ease-out",
+        "purpose": "Red hairline under nav links on hover; held on the active page."
+      },
+      {
+        "name": "color-state",
+        "value": "color / background-color 0.2-0.25s ease-out",
+        "purpose": "Link, button and instrument colour changes."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "translateX(3px), 0.35s ease-out",
+        "purpose": "Arrow on buttons and text links on hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations collapse to 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce disables all animation and transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "70rem"
+      },
+      {
+        "name": "md",
+        "value": "62rem"
+      },
+      {
+        "name": "nav",
+        "value": "56rem"
+      },
+      {
+        "name": "footer-sm",
+        "value": "44rem"
+      },
+      {
+        "name": "sm",
+        "value": "40rem"
+      }
+    ],
+    "layout": {
+      "columns": 12,
+      "textColumn": "1 / span 8",
+      "marginColumn": "10 / span 3",
+      "col": "calc((min(100vw, 84rem) - 2 * var(--pad) - 11 * var(--gutter)) / 12)",
+      "sectionRhythm": "clamp(4.5rem, 3rem + 5vw, 8rem) above, 0 below; 3rem head to content"
+    },
+    "focus": {
+      "default": "2px solid #011a76, offset 3px, radius 1px",
+      "rows": "2px solid #011a76 inset (-2px) on the whole row via :has(a:focus-visible)",
+      "footer": "outline-color #fff"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Book a Consultation: solid logo blue, square, navy on hover.",
+      "html": "<a class=\"ds-button\" href=\"#\">Book a Consultation <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 8h13M9 3l5 5-5 5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-button{display:inline-flex;align-items:center;gap:.75rem;min-height:3rem;padding:0 1.5rem;background:#011a76;color:#fff;font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.9375rem;font-weight:600;letter-spacing:.01em;text-decoration:none;border:1px solid #011a76;border-radius:0;transition:background-color .25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),border-color .25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))}.ds-button svg{transition:transform .35s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))}.ds-button:hover{background:#0b1238;border-color:#0b1238}.ds-button:hover svg{transform:translateX(3px)}.ds-button:focus-visible{outline:2px solid #011a76;outline-offset:3px}"
+    },
+    {
+      "name": "Small Button",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "Header variant of the consultation button.",
+      "html": "<a class=\"ds-button-sm\" href=\"#\">Book a Consultation <svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 8h13M9 3l5 5-5 5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-button-sm{display:inline-flex;align-items:center;gap:.75rem;min-height:2.5rem;padding:0 1rem;background:#011a76;color:#fff;font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.01em;text-decoration:none;border:1px solid #011a76;transition:background-color .25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))}.ds-button-sm:hover{background:#0b1238;border-color:#0b1238}.ds-button-sm:focus-visible{outline:2px solid #011a76;outline-offset:3px}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Secondary action: blue grotesk words with a faded underline and an arrow.",
+      "html": "<a class=\"ds-text-link\" href=\"#\"><span>All Insights</span> <svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 8h13M9 3l5 5-5 5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-text-link{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.9375rem;font-weight:600;color:#011a76;text-decoration:none}.ds-text-link span{text-decoration:underline;text-decoration-color:color-mix(in srgb,#011a76 35%,transparent);text-decoration-thickness:1px;text-underline-offset:.3em}.ds-text-link:hover span{text-decoration-color:#011a76}.ds-text-link svg{transition:transform .35s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))}.ds-text-link:hover svg{transform:translateX(3px)}.ds-text-link:focus-visible{outline:2px solid #011a76;outline-offset:3px}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Navy grotesk links; hover turns blue and draws a red hairline; the active page holds the hairline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">About</a><a href=\"#\" aria-current=\"page\">Practice Areas</a><a href=\"#\">Insights</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:1.5rem;border-bottom:1px solid #d5d8e3;padding:1rem 0;background:#fff}.ds-nav a{font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.9375rem;font-weight:500;color:#0b1238;text-decoration:none;padding-block:.5rem;background:linear-gradient(#cd0100,#cd0100) no-repeat left bottom/0 1px;transition:background-size .4s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),color .2s}.ds-nav a:hover{color:#011a76;background-size:100% 1px}.ds-nav a[aria-current=page]{background-size:100% 1px}.ds-nav a:focus-visible{outline:2px solid #011a76;outline-offset:3px}"
+    },
+    {
+      "name": "Margin Gloss",
+      "kind": "custom",
+      "refersTo": "margin-label",
+      "description": "Signature: ruled margin entry; hover draws a red rule one column plus two gutters back toward the text column and rubricates the instrument code.",
+      "html": "<div class=\"ds-gloss\"><h2 class=\"ds-gloss-label\">Latest analysis</h2><div class=\"ds-gloss-item\"><h3><a href=\"#\">Navigating AI Profiling Under Ethiopia’s Personal Data Protection Proclamation</a></h3><p class=\"ds-gloss-meta\"><span class=\"ds-instrument\">Proclamation No. 1321/2024</span><br>Yididya Nigatu · 30 Sep 2026</p></div></div>",
+      "css": ".ds-gloss{margin-left:9rem;max-width:18rem;border-left:1px solid #d5d8e3;padding-left:1.5rem}.ds-gloss-label{margin:0 0 1.5rem;font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#555b78}.ds-gloss-item{display:grid;gap:.5rem;padding-top:1.5rem;border-top:1px solid #d5d8e3}.ds-gloss-item h3{position:relative;margin:0;font-family:var(--font-text, \"Noto Serif Variable\", Georgia, serif);font-size:1.3125rem;line-height:1.28;font-weight:500;letter-spacing:-.01em}.ds-gloss-item h3::before{content:'';position:absolute;top:1.02em;right:calc(100% + 1.5rem + 1px);width:7rem;height:1px;background:#cd0100;transform:scaleX(0);transform-origin:right center;transition:transform .6s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))}.ds-gloss-item:hover h3::before,.ds-gloss-item:focus-within h3::before{transform:scaleX(1)}.ds-gloss-item h3 a{color:#0b1238;text-decoration:none;background:linear-gradient(#011a76,#011a76) no-repeat left 100%/0 1px;transition:background-size .45s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),color .2s}.ds-gloss-item h3 a:hover{color:#011a76;background-size:100% 1px}.ds-gloss-meta{margin:0;font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.8125rem;line-height:1.5;color:#555b78;font-variant-numeric:lining-nums tabular-nums}.ds-instrument{font-weight:600;letter-spacing:.02em;transition:color .25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))}.ds-gloss-item:hover .ds-instrument,.ds-gloss-item:focus-within .ds-instrument{color:#cd0100}"
+    },
+    {
+      "name": "Codex Index Row",
+      "kind": "custom",
+      "refersTo": "index-row",
+      "description": "Practice areas as a ruled index: display-face title, summary, margin matters; whole row links; a red rule draws across the top on hover.",
+      "html": "<ol class=\"ds-index\"><li class=\"ds-index-row\"><h3><a href=\"#\">Corporate &amp; Business Law</a></h3><p>Counsel from incorporation to complex commercial transactions.</p><ul><li>Corporate and commercial law</li><li>Banking and finance</li></ul></li><li class=\"ds-index-row\"><h3><a href=\"#\">Taxation &amp; Fiscal Law</a></h3><p>Tax planning, compliance and disputes for businesses and individuals.</p><ul><li>Tax planning and structuring</li><li>VAT and tax compliance</li></ul></li></ol>",
+      "css": ".ds-index{list-style:none;margin:0;padding:0}.ds-index-row{position:relative;display:grid;grid-template-columns:4fr 4fr 1fr 3fr;column-gap:1.5rem;align-items:baseline;padding-block:1.5rem;border-top:1px solid #d5d8e3}.ds-index-row:first-child{border-top-color:#0b1238}.ds-index-row::after{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:#cd0100;transform:scaleX(0);transform-origin:left center;transition:transform .6s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))}.ds-index-row:hover::after,.ds-index-row:focus-within::after{transform:scaleX(1)}.ds-index-row h3{margin:0;font-family:var(--font-display, \"Noto Serif Display Variable\", Georgia, serif);font-size:1.75rem;line-height:1.2;font-weight:450;letter-spacing:-.01em}.ds-index-row h3 a{color:#0b1238;text-decoration:none;transition:color .2s}.ds-index-row h3 a::after{content:'';position:absolute;inset:0}.ds-index-row h3 a:focus-visible{outline:none}.ds-index-row:has(a:focus-visible){outline:2px solid #011a76;outline-offset:-2px}.ds-index-row:hover h3 a{color:#011a76}.ds-index-row p{margin:0;font-family:var(--font-text, \"Noto Serif Variable\", Georgia, serif);font-size:1rem;line-height:1.5;color:#2b3256}.ds-index-row ul{grid-column:4;list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:1px solid #d5d8e3;display:grid;gap:2px;font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.8125rem;line-height:1.5;color:#555b78}"
+    },
+    {
+      "name": "Chronology Row",
+      "kind": "custom",
+      "refersTo": "chronology-row",
+      "description": "Insights newest first, the date as heading; hover turns the title blue and the instrument red.",
+      "html": "<div class=\"ds-chron\"><time><span class=\"ds-chron-day\">23 Sep</span><span class=\"ds-chron-year\">2026</span></time><div><h3><a href=\"#\">Tax Administration and the 2026 Amendment, Part Two</a></h3><p>Under the Tax Administration (Amendment) Proclamation, how a company manages the assessment stage.</p></div><p class=\"ds-chron-meta\"><span class=\"ds-instrument\">Proclamation No. 1434/2026</span><b>Yididya Nigatu</b><span>10 min read</span></p></div>",
+      "css": ".ds-chron{position:relative;display:grid;grid-template-columns:2fr 6fr 1fr 3fr;column-gap:1.5rem;padding-block:2rem;border-top:1px solid #0b1238}.ds-chron time{display:grid;align-content:start;font-variant-numeric:lining-nums tabular-nums}.ds-chron-day{font-family:var(--font-display, \"Noto Serif Display Variable\", Georgia, serif);font-size:2.375rem;line-height:1;letter-spacing:-.02em;color:#0b1238}.ds-chron-year{margin-top:.5rem;font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.8125rem;color:#555b78}.ds-chron h3{margin:0 0 .5rem;font-family:var(--font-text, \"Noto Serif Variable\", Georgia, serif);font-size:1.5rem;line-height:1.3;font-weight:500}.ds-chron h3 a{color:#0b1238;text-decoration:none}.ds-chron h3 a::after{content:'';position:absolute;inset:0}.ds-chron h3 a:focus-visible{outline:none}.ds-chron:has(a:focus-visible){outline:2px solid #011a76;outline-offset:-2px}.ds-chron:hover h3 a{color:#011a76;text-decoration:underline;text-decoration-thickness:1px}.ds-chron div p{margin:0;font-family:var(--font-text, \"Noto Serif Variable\", Georgia, serif);font-size:1rem;line-height:1.55;color:#2b3256}.ds-chron-meta{grid-column:4;margin:0;display:grid;gap:2px;align-content:start;font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.8125rem;line-height:1.5;color:#555b78}.ds-chron-meta b{color:#0b1238;font-weight:600}.ds-instrument{font-weight:600;letter-spacing:.02em;transition:color .25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))}.ds-chron:hover .ds-instrument,.ds-chron:focus-within .ds-instrument{color:#cd0100}"
+    },
+    {
+      "name": "Band",
+      "kind": "custom",
+      "description": "Section divider: the shield's roofed bay as a frieze between navy hairlines, mirrored either side of the colour shield.",
+      "html": "<div class=\"ds-band\" aria-hidden=\"true\"><svg class=\"ds-band-rule\" preserveAspectRatio=\"none\"><defs><pattern id=\"dsb\" width=\"16\" height=\"14\" patternUnits=\"userSpaceOnUse\"><path d=\"M3 11.5 V6.6 L8 4 L13 6.6 V11.5\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M15.5 4 V11.5\" fill=\"none\" stroke=\"currentColor\"/></pattern></defs><line x1=\"0\" y1=\"0.5\" x2=\"100%\" y2=\"0.5\" stroke=\"currentColor\"/><rect width=\"100%\" height=\"14\" fill=\"url(#dsb)\"/><line x1=\"0\" y1=\"13.5\" x2=\"100%\" y2=\"13.5\" stroke=\"currentColor\"/></svg><svg class=\"ds-band-mark\" viewBox=\"0 0 640 806\"><defs><clipPath id=\"dsl\"><rect width=\"306\" height=\"806\"/></clipPath><clipPath id=\"dsr\"><rect x=\"334\" width=\"306\" height=\"806\"/></clipPath></defs><path id=\"dss\" d=\"M10 150 L320 6 L630 150 L630 520 C630 650 470 742 320 800 C170 742 10 650 10 520 Z M150 236 L320 160 L490 236 L490 336 L150 336 Z M150 464 L490 464 L490 520 C490 572 420 612 320 642 C220 612 150 572 150 520 Z\" fill=\"#CD0100\" fill-rule=\"evenodd\" clip-path=\"url(#dsl)\"/><path d=\"M10 150 L320 6 L630 150 L630 520 C630 650 470 742 320 800 C170 742 10 650 10 520 Z M150 236 L320 160 L490 236 L490 336 L150 336 Z M150 464 L490 464 L490 520 C490 572 420 612 320 642 C220 612 150 572 150 520 Z\" fill=\"#011A76\" fill-rule=\"evenodd\" clip-path=\"url(#dsr)\"/></svg><svg class=\"ds-band-rule ds-band-end\" preserveAspectRatio=\"none\"><line x1=\"0\" y1=\"0.5\" x2=\"100%\" y2=\"0.5\" stroke=\"currentColor\"/><rect width=\"100%\" height=\"14\" fill=\"url(#dsb)\"/><line x1=\"0\" y1=\"13.5\" x2=\"100%\" y2=\"13.5\" stroke=\"currentColor\"/></svg></div>",
+      "css": ".ds-band{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;color:#0b1238}.ds-band-rule{width:100%;height:14px;display:block;overflow:visible}.ds-band-end{transform:scaleX(-1)}.ds-band-mark{display:block;width:20px;height:25px}"
+    },
+    {
+      "name": "Footer",
+      "kind": "custom",
+      "refersTo": "site-footer",
+      "description": "Navy ground, footer ink grotesk, white label heads, red underline on link hover.",
+      "html": "<footer class=\"ds-footer\"><div><h2>The Firm</h2><a href=\"#\">About</a><a href=\"#\">Insights</a><a href=\"#\">Contact</a></div><p class=\"ds-footer-base\">© 2026 Eyasu Mekonen &amp; Associates Law Office</p></footer>",
+      "css": ".ds-footer{background:#0b1238;color:#c3c7dc;font-family:var(--font-sans, \"Hanken Grotesk Variable\", system-ui, sans-serif);font-size:.9375rem;line-height:1.6;padding:3rem 2rem 1.5rem}.ds-footer div{display:grid;gap:.5rem;justify-items:start}.ds-footer h2{margin:0 0 .5rem;font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff}.ds-footer a{color:#c3c7dc;text-decoration:none}.ds-footer a:hover{color:#fff;text-decoration:underline;text-decoration-color:#cd0100}.ds-footer a:focus-visible{outline:2px solid #fff;outline-offset:3px}.ds-footer-base{margin:3rem 0 0;padding-top:1.5rem;border-top:1px solid rgb(255 255 255 / .14);font-size:.8125rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rubricated Text",
+    "overview": "The site is set like a ruled two-column Ethiopian codex, written to an international standard. A wide text column carries the argument; a narrow ruled margin carries glosses, facts and reference codes. Red ink is rubric: the scribe's red, used only for the one word in a heading that carries the matter. Everything else is navy ink on white paper, divided by hairline ruling, with logo blue kept for what can be clicked.\n\nDensity is editorial and restrained: generous vertical rhythm between sections, tight internal leading, and no containers. Structure comes from ruling lines, the 12-column grid and chronology (newest first, dates set as headings), never from boxes or fills. The only ornament is the band, a frieze cut from the shield's own roofed bay, which closes the first viewport and opens the closing call.\n\nThe world refuses the legal-category defaults it was built against: the skyline-photo hero, a card grid of practice-area icons, and animated stat strips.",
+    "keyCharacteristics": [
+      "White paper, navy ink, red rubric, blue for links and buttons; no other hues.",
+      "A 12-column codex grid: text column across 8, ruled margin across 3 (columns 10 to 12).",
+      "Hairline ruling is the structural device: under headline lines, between rows, at the margin's left edge.",
+      "High-contrast display serif for headings, a book serif for reading, a quiet grotesk for the margin and UI.",
+      "Flat, square, shadowless. Motion is drawn lines, not moving boxes."
+    ],
+    "rules": [
+      {
+        "name": "The Rubric Rule",
+        "body": "Red marks one word per heading, and otherwise only appears in response to hover or focus. If a static screen shows red anywhere other than a heading's rubric word or the logo, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Clickable Blue Rule",
+        "body": "Logo blue means \"this goes somewhere\". Static text is never blue; links never rely on red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Inks Rule",
+        "body": "No fourth hue, no gradients as colour, no tinted panels. Depth and hierarchy come from navy's three text weights and the ruling.",
+        "section": "colors"
+      },
+      {
+        "name": "The Display-for-Headings Rule",
+        "body": "Noto Serif Display sets headings, index titles and date numerals only. Ledes, testimonials and anything longer than a heading use Noto Serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Voice Rule",
+        "body": "Everything in the ruled margin that is apparatus (labels, metadata, codes) is set in the grotesk at 0.8125rem; prose in the margin uses the UI size in second ink.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label Is Not a Kicker Rule",
+        "body": "Uppercase labels name the list or datum they sit on. They never sit above a section headline as an eyebrow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruling-Not-Boxes Rule",
+        "body": "Grouping is done with hairlines and the grid. If a component needs a border on all four sides or a background to read as a group, restructure it as a ruled row.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put exactly one rubric word in red in each headline, and nowhere else at rest.",
+      "**Do** colour every link and button in logo blue, and nothing that is not clickable.",
+      "**Do** group content with hairline ruling on the 12-column codex grid: text in columns 1 to 8, glosses in 10 to 12.",
+      "**Do** set dated material newest first with the date as the heading, and set instrument codes and dates with lining tabular numerals.",
+      "**Do** size drawn hover rules from the grid (`--col` and `--gutter`) so they land on the ruling, not at arbitrary lengths.",
+      "**Do** use the band (the shield's roofed-bay frieze) as the only ornament, sparingly at major breaks.",
+      "**Do** set client marks greyscale with multiply blending and per-mark optical heights."
+    ],
+    "donts": [
+      "**Don't** use red for static instruments, labels, borders or fills; red at rest is rubric only.",
+      "**Don't** build cards, tiles or icon grids; practice areas are a ruled index.",
+      "**Don't** add shadows, rounded corners, gradient fills or tinted background panels.",
+      "**Don't** set ledes, testimonials or body copy in Noto Serif Display.",
+      "**Don't** place an uppercase label above a headline as an eyebrow or kicker.",
+      "**Don't** use skyline or stock photography, or animated stat counters."
+    ]
+  }
+}

@@ -1,0 +1,931 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Close from "../components/Close.astro";
+import Decade from "../components/Decade.astro";
+
+import eyasu from "../assets/team/eyasu-mekonen.jpg";
+import eyasuNavy from "../assets/team/eyasu-mekonen-navy.jpg";
+import yeabsira from "../assets/team/yeabsira-mekuria.jpg";
+import yeabsiraNavy from "../assets/team/yeabsira-mekuria-navy.jpg";
+import kalkidan from "../assets/team/kalkidan-teshome.jpg";
+import kalkidanNavy from "../assets/team/kalkidan-teshome-navy.jpg";
+import edilawit from "../assets/team/edilawit-birhanu.jpg";
+import edilawitNavy from "../assets/team/edilawit-birhanu-navy.jpg";
+import sara from "../assets/team/sara-gebremicheal.jpg";
+import saraNavy from "../assets/team/sara-gebremicheal-navy.jpg";
+
+const principles = [
+  {
+    name: "Excellence",
+    text: "We hold our work to the highest standards of legal precision, professional ethics, and quality of advice.",
+  },
+  {
+    name: "Global Perspective",
+    text: "We think globally while acting locally, bringing world-class legal standards to every Ethiopian mandate.",
+  },
+  {
+    name: "Client Partnership",
+    text: "Beyond cases, we build long-term partnerships. Understanding your business deeply is our starting point.",
+  },
+  {
+    name: "Integrity",
+    text: "Our practice is built on unwavering honesty with clients, courts, and each other. Trust is non-negotiable.",
+  },
+];
+
+// The firm's shield in four quarters, one for each principle. Same drawing as Shield.astro.
+const shield =
+  "M10 150 L320 6 L630 150 L630 520 C630 650 470 742 320 800 C170 742 10 650 10 520 Z " +
+  "M150 236 L320 160 L490 236 L490 336 L150 336 Z " +
+  "M150 464 L490 464 L490 520 C490 572 420 612 320 642 C220 612 150 572 150 520 Z";
+const quarters = [
+  { x: 0, y: 0, h: 403, fill: "#CD0100", dx: -16, dy: -16 },
+  { x: 334, y: 0, h: 403, fill: "#011A76", dx: 16, dy: -16 },
+  { x: 0, y: 400, h: 406, fill: "#CD0100", dx: -16, dy: 16 },
+  { x: 334, y: 400, h: 406, fill: "#011A76", dx: 16, dy: 16 },
+];
+
+const attorneys = [
+  {
+    name: "Yeabsira Mekuria",
+    title: "Associate Attorney",
+    photo: yeabsira,
+    navy: yeabsiraNavy,
+    email: "yeabsira.m@eyasulaw.com",
+    bio: "A 2025 law graduate of Debre Tabor University, with Great Distinction. She competed in the ICRC International Humanitarian Law and the 9th National Ethiopian Moot Court competitions, and focuses on corporate advisory and investment law.",
+  },
+  {
+    name: "Kalkidan Teshome",
+    title: "Junior Associate Attorney",
+    photo: kalkidan,
+    navy: kalkidanNavy,
+    email: "kalkidan.t@eyasulaw.com",
+    bio: "She supports the legal team by handling the essential procedural and administrative tasks that ensure the smooth delivery of legal services to clients.",
+  },
+  {
+    name: "Edilawit Birhanu",
+    title: "Junior Associate Attorney",
+    photo: edilawit,
+    navy: edilawitNavy,
+    email: "edilawit.b@eyasulaw.com",
+    bio: "She joined the firm in late 2025 and focuses on litigation support, document drafting, and careful case management.",
+  },
+  {
+    name: "Sara Gebremicheal",
+    title: "Junior Associate Attorney",
+    photo: sara,
+    navy: saraNavy,
+    email: "sara.g@eyasulaw.com",
+    bio: "She joined in September 2025 and supports the firm’s advisory and transactional practice across corporate, investment, and regulatory matters.",
+  },
+];
+---
+<Base
+  overlayHeader
+  title="About the Firm | Eyasu Mekonen & Associates Law Office"
+  description="Founded in Addis Ababa in 2016, Eyasu Mekonen & Associates gives Ethiopian businesses and international investors full legal counsel. Meet the attorneys and the principles behind the work."
+>
+  <!-- The Opening: the page lies beneath the Principal Attorney's portrait, whose window draws in to a plate as you scroll. -->
+  <section class="opening" data-opening aria-labelledby="about-title">
+    <div class="opening__stage">
+      <div class="codex opening__page" data-page>
+        <h1 id="about-title" class="opening__title" data-title>
+          <span>The firm clients</span> <span>trust when the</span> <span>stakes are <em class="rubric">highest</em>.</span>
+        </h1>
+        <div class="opening__plate">
+          <figure class="opening__figure">
+            <div class="opening__slot" data-slot role="img" aria-label="Eyasu Mekonen, seated, in a navy pinstripe suit"></div>
+            <figcaption><span>Eyasu Mekonen</span> Founder and Principal Attorney</figcaption>
+          </figure>
+        </div>
+        <div class="opening__lede" data-lede>
+          <p>
+            The firm was founded in Addis Ababa in 2016 to give Ethiopian businesses and international investors
+            full‑fledged legal counsel of the highest quality.
+          </p>
+          <p class="opening__wide">
+            Our attorneys combine deep expertise in Ethiopian law with an understanding of international business
+            practice, so our clients succeed not only legally, but commercially.
+          </p>
+        </div>
+      </div>
+
+      <div class="opening__window" data-window aria-hidden="true">
+        <div class="opening__picture" data-picture>
+          <Image
+            src={eyasuNavy}
+            alt=""
+            widths={[640, 828, 1011]}
+            sizes="(max-width: 56rem) max(100vw, 84vh), 84vh"
+            quality={88}
+            loading="eager"
+            fetchpriority="high"
+          />
+          <Image
+            class="opening__colour"
+            src={eyasu}
+            alt=""
+            widths={[640, 828, 1011]}
+            sizes="(max-width: 56rem) max(100vw, 84vh), 84vh"
+            quality={88}
+            loading="eager"
+            fetchpriority="low"
+          />
+          <div class="opening__fade"></div>
+        </div>
+        <div class="opening__scrim"></div>
+        <!-- The headline again in white ink, cut by the same window: its letters change ink at the photograph's edge. -->
+        <div class="codex opening__page opening__page--light">
+          <p class="opening__title" data-title>
+            <span>The firm clients</span> <span>trust when the</span> <span>stakes are <em class="rubric">highest</em>.</span>
+          </p>
+          <!-- Keeps the headline on the same line as the page's on phones, where the statement sits under it. -->
+          <p class="opening__lede opening__spacer">
+            <span>
+              The firm was founded in Addis Ababa in 2016 to give Ethiopian businesses and international investors
+              full‑fledged legal counsel of the highest quality.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- On phones the second paragraph follows in the page, so the pinned part fits a short screen. -->
+  <div class="codex opening__more" data-more>
+    <p class="col-full">
+      Our attorneys combine deep expertise in Ethiopian law with an understanding of international business practice, so
+      our clients succeed not only legally, but commercially.
+    </p>
+  </div>
+
+  <!-- Four principles: each one sets a quarter of the firm's shield -->
+  <section class="section principles" aria-labelledby="principles-title">
+    <div class="codex section-head">
+      <h2 id="principles-title" class="col-text">Four <em class="rubric">principles</em> guide everything we do.</h2>
+    </div>
+    <div class="codex principles__grid" data-principles>
+      <div class="principles__mark">
+        <svg viewBox="10 5 620 796" aria-hidden="true" focusable="false">
+          <defs>
+            {quarters.map((q, i) => (
+              <clipPath id={`quarter-${i}`}><rect x={q.x} y={q.y} width="306" height={q.h} /></clipPath>
+            ))}
+          </defs>
+          <path class="principles__outline" d={shield} />
+          {quarters.map((q, i) => (
+            <g class="principles__quarter" data-quarter style={`--dx: ${q.dx}px; --dy: ${q.dy}px`}>
+              <path d={shield} fill={q.fill} fill-rule="evenodd" clip-path={`url(#quarter-${i})`} />
+            </g>
+          ))}
+        </svg>
+      </div>
+      <ul role="list" class="principles__list">
+        {principles.map((p) => (
+          <li class="principle" data-principle>
+            <h3 class="principle__name">{p.name}</h3>
+            <p class="principle__text">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- The attorneys -->
+  <section class="section people" id="team" aria-labelledby="people-title">
+    <div class="codex section-head">
+      <h2 id="people-title" class="col-text">The <em class="rubric">attorneys</em> who carry the work.</h2>
+    </div>
+
+    <article class="codex principal">
+      <header class="principal__head">
+        <h3 class="principal__name">Eyasu Mekonen</h3>
+        <p class="person__title">Founder and Principal Attorney</p>
+      </header>
+      <div class="principal__copy">
+        <p class="principal__bio">
+          Eyasu Mekonen founded the firm in 2016. With over 18 years of high-level legal experience spanning the private sector,
+          government agencies, and academia, he provides international clients with the refined counsel required to
+          navigate the Ethiopian regulatory and commercial landscape.
+        </p>
+        <dl class="principal__focus">
+          <dt class="label">Focus</dt>
+          <dd>
+            Corporate law, investment law, infrastructure and energy, technology and telecommunications, banking and
+            finance, real estate and construction, healthcare
+          </dd>
+        </dl>
+        <p class="principal__links">
+          <a class="text-link" href="mailto:eyasu.m@eyasulaw.com"><span>eyasu.m@eyasulaw.com</span></a>
+          <a class="text-link" href="https://linkedin.com/in/eyasu-mekonen" rel="noopener"><span>LinkedIn</span></a>
+        </p>
+      </div>
+    </article>
+
+    <div class="codex">
+      <ul role="list" class="col-full team">
+        {attorneys.map((a) => (
+          <li class="person" data-person>
+            <div class="person__portrait portrait">
+              <Image src={a.photo} alt={`Portrait of ${a.name}`} widths={[240, 400, 720]} sizes="(max-width: 40rem) 30vw, (max-width: 62rem) 46vw, 22vw" loading="lazy" />
+              <Image class="portrait__navy" src={a.navy} alt="" widths={[240, 400, 720]} sizes="(max-width: 40rem) 30vw, (max-width: 62rem) 46vw, 22vw" loading="lazy" />
+            </div>
+            <div class="person__copy">
+              <h3 class="person__name">{a.name}</h3>
+              <p class="person__title">{a.title}</p>
+              <p class="person__bio">{a.bio}</p>
+              <a class="text-link person__mail" href={`mailto:${a.email}`}><span>{a.email}</span></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Ten years -->
+  <section class="section years" aria-labelledby="years-title">
+    <div class="codex section-head">
+      <h2 id="years-title" class="col-text">Ten years of <em class="rubric">practice</em> in Addis Ababa.</h2>
+    </div>
+    <Decade figures={false} class="years__decade" />
+  </section>
+
+  <Close />
+</Base>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  const inOut = (n: number) => (n < 0.5 ? 4 * n ** 3 : 1 - (-2 * n + 2) ** 3 / 2);
+  const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+  /* ---------- The Opening ----------
+     Without JS, with reduced motion, or on a screen too short to hold the page, the section stays a
+     plain full-window photograph followed by the founding statement. */
+  const opening = document.querySelector<HTMLElement>("[data-opening]");
+  if (opening) {
+    const $ = <T extends HTMLElement>(s: string) => opening.querySelector<T>(s)!;
+    const stage = $(".opening__stage");
+    const page = $("[data-page]");
+    const slot = $("[data-slot]");
+    const title = $("[data-title]");
+    const win = $("[data-window]");
+    const picture = $("[data-picture]");
+    const lede = $("[data-lede]");
+    const more = document.querySelector<HTMLElement>("[data-more]");
+    const header = document.querySelector<HTMLElement>(".site-header--overlay");
+    const RATIO = 1011 / 1280; // the portrait
+    const narrow = matchMedia("(max-width: 56rem)");
+
+    let live = false;
+    let now = 0;
+    let frame = 0;
+    let last = 0;
+    let g = { W: 0, H: 0, iw: 0, ih: 0, x0: 0, y0: 0, x1: 0, y1: 0, s: 1, t: 0, r: 0, b: 0, l: 0, rise: 0 };
+
+    const target = () => {
+      const room = opening.offsetHeight - stage.offsetHeight;
+      return room > 0 ? clamp(-opening.getBoundingClientRect().top / room) : 0;
+    };
+
+    const draw = () => {
+      // On phones the headline first climbs to its place, then the window closes; elsewhere it never moves.
+      const phone = g.rise > 24;
+      const e = inOut(clamp(phone ? (now - 0.28) / 0.5 : now / 0.94));
+      const climb = g.rise * (1 - inOut(clamp(now / 0.45)));
+      // Colour waits on phones until the photograph's edge has passed the headline, so white ink never sits on colour.
+      const colour = phone ? (now - 0.67) / 0.28 : (e - 0.55) / 0.4;
+      const x = mix(g.x0, g.x1, e);
+      const y = mix(g.y0, g.y1, e);
+      // The navy field beside the portrait closes first; from then on the window's edge is the photograph's own.
+      const close = clamp(e / 0.6);
+      const top = Math.max(g.t * e, (y + (g.t - g.y1) * e) * close);
+      const left = Math.max(g.l * e, (x + (g.l - g.x1) * e) * close);
+      win.style.clipPath = `inset(${top}px ${g.r * e}px ${g.b * e}px ${left}px)`;
+      picture.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${mix(1, g.s, e)})`;
+      opening.style.setProperty("--fade", String(1 - clamp((e - 0.3) / 0.32)));
+      opening.style.setProperty("--climb", `${climb}px`);
+      opening.style.setProperty("--colour", String(clamp(colour)));
+    };
+
+    const rest = () => {
+      opening.classList.remove("is-live");
+      live = false;
+      more?.style.removeProperty("margin-top");
+      win.style.removeProperty("clip-path");
+      picture.removeAttribute("style");
+      opening.style.removeProperty("--colour");
+      opening.style.removeProperty("--fade");
+      opening.style.removeProperty("--climb");
+      if (header) delete header.dataset.overlayUntil;
+    };
+
+    const measure = () => {
+      rest();
+      if (still.matches) return;
+      opening.classList.add("is-live");
+      const W = stage.clientWidth;
+      const H = stage.clientHeight;
+      const o = stage.getBoundingClientRect();
+      const text = lede.getBoundingClientRect();
+      // Too short to hold the page: stay with the plain version rather than crop the text.
+      if (page.scrollHeight > H + 1 || text.top - o.top < 88 || text.bottom - o.top > H || slot.offsetHeight < slot.offsetWidth * 0.6) {
+        rest();
+        return;
+      }
+      live = true;
+      const b = slot.getBoundingClientRect();
+      const h = title.getBoundingClientRect();
+      // Beside the headline on wide screens, behind it on narrow ones.
+      const ih = narrow.matches ? Math.max(H * 1.05, W / RATIO) : H * 1.05;
+      const iw = ih * RATIO;
+      const s = Math.max(b.width / iw, b.height / ih) * 1.004; // a hair over, so no navy shows at the edge
+      const left = b.left - o.left;
+      const top = b.top - o.top;
+      const fy = 0.06;
+      g = {
+        W, H, iw, ih, s,
+        x0: narrow.matches ? (W - iw) / 2 : W - iw,
+        y0: H * 0.05,
+        x1: left + (b.width - iw * s) / 2,
+        y1: top + (b.height - ih * s) * fy,
+        t: top,
+        l: left,
+        r: W - left - b.width,
+        b: H - top - b.height,
+        rise: Math.max(0, H - 48 - (h.bottom - o.top)),
+      };
+      picture.style.width = `${iw}px`;
+      picture.style.height = `${ih}px`;
+      // Draw the following paragraph up into whatever room a tall phone leaves under the first.
+      if (more && getComputedStyle(more).display !== "none") {
+        more.style.marginTop = `${Math.min(0, text.bottom - o.top - H + 16)}px`;
+      }
+      // Keep the header clear over the photograph until its window starts to close.
+      if (header) {
+        const room = opening.offsetHeight - H;
+        header.dataset.overlayUntil = String(Math.round(room * (g.rise > 24 ? 0.36 : 0.16)));
+        header.dispatchEvent(new Event("overlay-change"));
+      }
+      now = target();
+      draw();
+    };
+
+    // The window follows the scroll with a little weight, then rests.
+    const tick = (time: number) => {
+      const dt = Math.min(64, Math.max(0, time - last));
+      last = time;
+      const to = target();
+      now += (to - now) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(to - now) < 0.0004) now = to;
+      draw();
+      frame = now === to ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (!live || frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener("scroll", wake, { passive: true });
+    still.addEventListener("change", measure);
+    // Phones resize the window when the address bar hides; only a new width or a real height change counts.
+    let w = window.innerWidth;
+    let hgt = window.innerHeight;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === w && Math.abs(window.innerHeight - hgt) < 120) return;
+      w = window.innerWidth;
+      hgt = window.innerHeight;
+      measure();
+    });
+  }
+
+  /* ---------- The shield, set quarter by quarter as each principle is read ---------- */
+  const grid = document.querySelector<HTMLElement>("[data-principles]");
+  if (grid && !still.matches) {
+    const items = [...grid.querySelectorAll<HTMLElement>("[data-principle]")];
+    const parts = [...grid.querySelectorAll<SVGGElement>("[data-quarter]")];
+    grid.classList.add("is-armed");
+    let queued = false;
+    const read = () => {
+      queued = false;
+      const line = innerHeight * 0.6;
+      items.forEach((item, i) => {
+        const set = item.getBoundingClientRect().top < line;
+        item.classList.toggle("is-set", set);
+        parts[i]?.classList.toggle("is-set", set);
+      });
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+  }
+
+  /* ---------- Portraits: navy at rest, natural colour when attended to ---------- */
+  // No hover on touch screens, so the person nearest the middle of the screen takes colour instead.
+  if (matchMedia("(hover: none)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle("is-seen", e.isIntersecting)),
+      { rootMargin: "-35% 0px -35% 0px" },
+    );
+    document.querySelectorAll("[data-person]").forEach((p) => io.observe(p));
+  }
+</script>
+
+<style>
+  /* ---------- The Opening ---------- */
+  .opening__page {
+    grid-template-rows: minmax(0, 1fr) auto;
+    row-gap: min(var(--s-6), 3.6svh);
+  }
+  .opening__title {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.1rem + 3.6vw, 4.5rem);
+    line-height: 1.08;
+    font-weight: 420;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  /* The plate is the largest 4:5 portrait the room allows, with its caption ruled beneath. */
+  .opening__plate {
+    grid-column: 8 / -1;
+    grid-row: 1 / span 2;
+    container-type: size;
+    display: grid;
+    place-items: end;
+  }
+  .opening__figure {
+    width: min(100cqw, (100cqh - 2.5rem) * 0.8);
+  }
+  .opening__slot {
+    aspect-ratio: 4 / 5;
+  }
+  .opening__figure figcaption {
+    height: 2.5rem;
+    padding-top: var(--s-3);
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    line-height: 1.4;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .opening__figure figcaption span {
+    margin-right: var(--s-2);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .opening__window .opening__spacer {
+    display: none;
+  }
+  .opening__lede {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    align-self: end;
+    display: grid;
+    gap: var(--s-4);
+    max-width: 34rem;
+  }
+  .opening__more {
+    display: none;
+  }
+  .opening__lede p:first-child {
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+  }
+  .opening__wide,
+  .opening__more p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .opening__window {
+    position: relative;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: hidden;
+    background: var(--ink);
+    color: #fff;
+  }
+  .opening__picture {
+    position: absolute;
+    top: 5%;
+    right: 0;
+    height: 105%;
+    aspect-ratio: 1011 / 1280;
+    transform-origin: 0 0;
+  }
+  .is-live .opening__picture {
+    top: 0;
+    left: 0;
+    right: auto;
+  }
+  .opening__picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    animation: unveil 2.4s var(--ease-out);
+  }
+  .opening__picture .opening__colour {
+    opacity: var(--colour, 0);
+  }
+  /* The room runs out into the navy field, until the window closes to the photograph. */
+  .opening__fade {
+    position: absolute;
+    inset: -1px;
+    opacity: var(--fade, 1);
+    background:
+      linear-gradient(90deg, var(--ink) 0%, rgb(11 18 56 / 0.82) 14%, rgb(11 18 56 / 0) 48%),
+      linear-gradient(180deg, var(--ink) 0%, rgb(11 18 56 / 0) 14%);
+  }
+  /* A pool of navy under the headline and the header; the faces stay clear. */
+  .opening__scrim {
+    position: absolute;
+    inset: 0;
+    opacity: calc(1 - var(--colour, 0));
+    background:
+      linear-gradient(180deg, rgb(11 18 56 / 0.6) 0%, rgb(11 18 56 / 0) 18%),
+      linear-gradient(0deg, rgb(11 18 56 / 0.92) 0%, rgb(11 18 56 / 0.72) 24%, rgb(11 18 56 / 0) 56%);
+  }
+  .opening__window .opening__page {
+    position: absolute;
+    inset: 0;
+    padding-block: calc(5rem + min(var(--s-6), 3.6svh)) min(var(--s-7), 5.4svh);
+  }
+  .opening__window .opening__title {
+    animation: settle 1.1s var(--ease-out);
+  }
+  /* logo red lifted for a navy ground, as on the home page */
+  .opening__window .rubric {
+    color: #ff4a3d;
+  }
+  @keyframes unveil {
+    from {
+      transform: scale(1.04);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(0.08em);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @media (min-width: 56.01rem) {
+    .opening__title {
+      font-size: min(clamp(2.5rem, 1.1rem + 3.6vw, 4.5rem), 9svh);
+    }
+    .opening__title span {
+      display: block;
+    }
+  }
+  /* At rest: the photograph first, the statement under it. */
+  .opening:not(.is-live) .opening__stage {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .opening:not(.is-live) [data-page] {
+    display: block;
+    padding-top: var(--s-8);
+  }
+  .opening:not(.is-live) [data-page] .opening__title,
+  .opening:not(.is-live) [data-page] .opening__plate {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .opening:not(.is-live) .opening__lede {
+    max-width: 46rem;
+  }
+
+  /* Live: the page lies under the photograph in one pinned window. */
+  .opening.is-live {
+    height: 210svh;
+  }
+  .is-live .opening__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .is-live [data-page] {
+    height: 100%;
+    padding-block: calc(5rem + min(var(--s-6), 3.6svh)) min(var(--s-7), 5.4svh);
+  }
+  .is-live .opening__window {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    min-height: 0;
+    will-change: clip-path;
+  }
+  .is-live .opening__title {
+    translate: 0 var(--climb, 0);
+  }
+
+  @media (max-width: 56rem) {
+    .opening__page {
+      grid-template-rows: minmax(0, 1fr) auto auto;
+      row-gap: var(--s-5);
+    }
+    .opening__plate,
+    .opening__title,
+    .opening__lede {
+      grid-column: 1 / -1;
+    }
+    .opening__plate {
+      grid-row: 1;
+    }
+    .opening__figure {
+      width: 100%;
+    }
+    .opening__slot {
+      aspect-ratio: auto;
+      height: min(100cqh - 2.5rem, 125cqw);
+    }
+    .opening__wide {
+      display: none;
+    }
+    .opening__more {
+      display: grid;
+      position: relative;
+      padding-top: var(--s-3);
+    }
+    .opening__lede {
+      grid-row: 3;
+      align-self: start;
+      max-width: none;
+    }
+    .is-live .opening__lede p:first-child,
+    .is-live .opening__spacer {
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+    .is-live .opening__spacer {
+      display: grid;
+      visibility: hidden;
+    }
+    .opening__page,
+    .opening__window .opening__page,
+    .is-live [data-page] {
+      padding-top: calc(5rem + var(--s-4));
+      padding-bottom: var(--s-5);
+    }
+    .opening:not(.is-live) .opening__window .opening__page {
+      grid-template-rows: minmax(0, 1fr) auto;
+      padding-bottom: var(--s-7);
+    }
+    .opening:not(.is-live) .opening__picture {
+      width: 100%;
+      aspect-ratio: auto;
+    }
+    .opening:not(.is-live) [data-page] {
+      padding-top: var(--s-7);
+    }
+  }
+
+  /* ---------- Principles ---------- */
+  .principles__grid {
+    align-items: start;
+  }
+  .principles__mark {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(50svh - 11rem);
+    padding-block: var(--s-7);
+  }
+  .principles__mark svg {
+    display: block;
+    width: min(100%, 17rem);
+    height: auto;
+    overflow: visible;
+  }
+  .principles__outline {
+    fill: none;
+    stroke: #b9bed2;
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1px;
+  }
+  .principles__list {
+    grid-column: 6 / -1;
+  }
+  .principle {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: clamp(2.5rem, 1.75rem + 2.8vw, 4.75rem);
+    border-top: 1px solid var(--rule);
+  }
+  .principle:first-child {
+    border-top-color: var(--rule-strong);
+  }
+  .principle__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.375rem);
+    line-height: 1.1;
+    font-weight: 430;
+    letter-spacing: -0.02em;
+  }
+  .principle__text {
+    max-width: 44ch;
+    font-size: var(--fs-lede);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .is-armed .principles__quarter {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+    transition: opacity 0.5s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  .is-armed .principles__quarter.is-set {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.9s, 1.2s;
+  }
+  .is-armed .principle__name {
+    color: var(--ink-3);
+    transition: color 0.8s var(--ease-out);
+  }
+  .is-armed .principle.is-set .principle__name {
+    color: var(--ink);
+  }
+  @media (max-width: 62rem) {
+    .principles__grid {
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+      column-gap: var(--s-5);
+    }
+    .principles__mark {
+      grid-column: 1;
+      top: 8rem;
+    }
+    .principles__list {
+      grid-column: 2;
+    }
+  }
+
+  /* ---------- Portraits ---------- */
+  .portrait {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+  .portrait .portrait__navy {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    transition: opacity 0.7s var(--ease-out);
+  }
+
+  /* ---------- The Principal Attorney ---------- */
+  .principal {
+    row-gap: var(--s-5);
+  }
+  .principal::before {
+    content: "";
+    grid-column: 1 / -1;
+    height: 1px;
+    background: var(--rule-strong);
+  }
+  .principal__head {
+    grid-column: 1 / span 5;
+  }
+  .principal__copy {
+    grid-column: 7 / -1;
+    display: grid;
+    justify-items: start;
+  }
+  .principal__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.625rem);
+    line-height: 1.1;
+    font-weight: 430;
+    letter-spacing: -0.02em;
+  }
+  .person__title {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .principal .person__title {
+    margin-top: var(--s-2);
+  }
+  .principal__bio {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.5;
+  }
+  .principal__focus {
+    display: grid;
+    gap: var(--s-2);
+    margin-top: var(--s-6);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--rule);
+  }
+  .principal__focus dd {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sans);
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .principal__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-5);
+    margin-top: var(--s-5);
+  }
+
+  /* ---------- The team ---------- */
+  .team {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-7) var(--gutter);
+    margin-top: var(--s-8);
+  }
+  .person {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--s-4);
+  }
+  .person__copy {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    justify-items: start;
+  }
+  .person__name {
+    font-size: 1.25rem;
+  }
+  .person__bio {
+    margin-top: var(--s-4);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .person__mail {
+    margin-top: var(--s-3);
+    padding-block: var(--s-2);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .person.is-seen .portrait__navy,
+  .person:focus-within .portrait__navy {
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .person:hover .portrait__navy {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 62rem) {
+    .principal__head,
+    .principal__copy {
+      grid-column: 1 / -1;
+    }
+    .team {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 40rem) {
+    .team {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-top: var(--s-7);
+    }
+    .person {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      grid-template-rows: auto;
+      align-items: start;
+      padding-block: var(--s-5);
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  /* ---------- Ten years ---------- */
+  .years :global(.years__decade) {
+    margin-top: 0;
+  }
+</style>

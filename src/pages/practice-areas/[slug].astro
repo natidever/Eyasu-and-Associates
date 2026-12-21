@@ -1,0 +1,11 @@
+---
+import { getCollection } from "astro:content";
+import PracticeArea from "../../components/PracticeArea.astro";
+
+export async function getStaticPaths() {
+  const areas = await getCollection("practiceAreas", (a) => Boolean(a.data.services));
+  return areas.map((area) => ({ params: { slug: area.id }, props: { area } }));
+}
+const { area } = Astro.props;
+---
+<PracticeArea area={area} />
